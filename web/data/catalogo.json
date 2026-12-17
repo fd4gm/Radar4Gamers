@@ -1,0 +1,1240 @@
+{
+ "versao": 1,
+ "atualizadoEm": "2026-12-17",
+ "categorias": [
+  {
+   "id": "placas-de-video",
+   "nome": "Placas de vídeo",
+   "icone": "gpu",
+   "categoriasFonte": {
+    "olx": [
+     "Placas de Vídeo"
+    ],
+    "kabum": [
+     "placa de video",
+     "placas de video"
+    ]
+   },
+   "excluir": [
+    "laptop",
+    "mobile",
+    "notebook"
+   ],
+   "prefixoBusca": {
+    "kabum": "placa de video"
+   }
+  },
+  {
+   "id": "processadores",
+   "nome": "Processadores",
+   "icone": "cpu",
+   "categoriasFonte": {
+    "olx": [
+     "Processadores"
+    ],
+    "kabum": [
+     "processador"
+    ]
+   },
+   "excluir": [
+    "notebook",
+    "placa mae",
+    "placa-mae",
+    "kit"
+   ],
+   "prefixoBusca": {
+    "kabum": "processador"
+   }
+  },
+  {
+   "id": "placas-mae",
+   "nome": "Placas-mãe",
+   "icone": "mobo",
+   "categoriasFonte": {
+    "olx": [
+     "Placas-mãe",
+     "Placas mãe",
+     "Placa-mãe",
+     "Placa mãe"
+    ],
+    "kabum": [
+     "placa mae",
+     "placas mae"
+    ]
+   },
+   "excluir": [
+    "kit",
+    "combo",
+    "processador +",
+    "+ processador"
+   ]
+  },
+  {
+   "id": "memorias",
+   "nome": "Memória RAM",
+   "icone": "ram",
+   "categoriasFonte": {
+    "olx": [
+     "Memória",
+     "Memórias"
+    ],
+    "kabum": [
+     "memoria"
+    ]
+   },
+   "excluir": [
+    "notebook",
+    "sodimm",
+    "so dimm",
+    "so-dimm",
+    "celular",
+    "cartao"
+   ]
+  },
+  {
+   "id": "armazenamento",
+   "nome": "SSD e armazenamento",
+   "icone": "ssd",
+   "categoriasFonte": {
+    "olx": [
+     "HD",
+     "SSD",
+     "Armazenamento",
+     "Discos"
+    ],
+    "kabum": [
+     "ssd",
+     "armazenamento"
+    ]
+   },
+   "excluir": [
+    "externo",
+    "case",
+    "gaveta",
+    "adaptador",
+    "cartao",
+    "pendrive",
+    "pen drive"
+   ]
+  },
+  {
+   "id": "fontes",
+   "nome": "Fontes",
+   "icone": "psu",
+   "categoriasFonte": {
+    "olx": [
+     "Fontes"
+    ],
+    "kabum": [
+     "fonte"
+    ]
+   },
+   "excluir": [
+    "notebook",
+    "carregador",
+    "nobreak",
+    "fonte de bancada",
+    "led",
+    "camera"
+   ]
+  },
+  {
+   "id": "monitores",
+   "nome": "Monitores",
+   "icone": "monitor",
+   "categoriasFonte": {
+    "olx": [
+     "Monitores"
+    ],
+    "kabum": [
+     "monitor"
+    ]
+   },
+   "excluir": [
+    "suporte",
+    "braco",
+    "cabo"
+   ]
+  },
+  {
+   "id": "refrigeracao",
+   "nome": "Refrigeração",
+   "icone": "fan",
+   "categoriasFonte": {
+    "olx": [
+     "Coolers",
+     "Refrigeração"
+    ],
+    "kabum": [
+     "cooler",
+     "refrigeracao",
+     "water"
+    ]
+   },
+   "excluir": [
+    "fan avulsa",
+    "pasta termica",
+    "notebook"
+   ]
+  }
+ ],
+ "produtos": [
+  {
+   "id": "rtx-3050",
+   "nome": "GeForce RTX 3050",
+   "categoria": "placas-de-video",
+   "marca": "NVIDIA",
+   "busca": "rtx 3050",
+   "incluir": [
+    "3050"
+   ],
+   "excluir": [
+    "ti",
+    "3050 ti"
+   ],
+   "precoMin": 250,
+   "tags": [
+    "entrada"
+   ]
+  },
+  {
+   "id": "rtx-3060-12gb",
+   "nome": "GeForce RTX 3060 12GB",
+   "categoria": "placas-de-video",
+   "marca": "NVIDIA",
+   "busca": "rtx 3060 12gb",
+   "incluir": [
+    "3060",
+    "12gb"
+   ],
+   "excluir": [
+    "ti"
+   ],
+   "precoMin": 400,
+   "tags": [
+    "custo-beneficio"
+   ]
+  },
+  {
+   "id": "rtx-3060-ti",
+   "nome": "GeForce RTX 3060 Ti",
+   "categoria": "placas-de-video",
+   "marca": "NVIDIA",
+   "busca": "rtx 3060 ti",
+   "incluir": [
+    "3060 ti"
+   ],
+   "precoMin": 450
+  },
+  {
+   "id": "rtx-3070",
+   "nome": "GeForce RTX 3070",
+   "categoria": "placas-de-video",
+   "marca": "NVIDIA",
+   "busca": "rtx 3070",
+   "incluir": [
+    "3070"
+   ],
+   "excluir": [
+    "ti"
+   ],
+   "precoMin": 550
+  },
+  {
+   "id": "rtx-3080",
+   "nome": "GeForce RTX 3080",
+   "categoria": "placas-de-video",
+   "marca": "NVIDIA",
+   "busca": "rtx 3080",
+   "incluir": [
+    "3080"
+   ],
+   "excluir": [
+    "ti"
+   ],
+   "precoMin": 900
+  },
+  {
+   "id": "rtx-4060",
+   "nome": "GeForce RTX 4060 8GB",
+   "categoria": "placas-de-video",
+   "marca": "NVIDIA",
+   "busca": "rtx 4060",
+   "incluir": [
+    "4060"
+   ],
+   "excluir": [
+    "ti"
+   ],
+   "precoMin": 600,
+   "tags": [
+    "custo-beneficio"
+   ]
+  },
+  {
+   "id": "rtx-4060-ti-8gb",
+   "nome": "GeForce RTX 4060 Ti 8GB",
+   "categoria": "placas-de-video",
+   "marca": "NVIDIA",
+   "busca": "rtx 4060 ti 8gb",
+   "incluir": [
+    "4060 ti",
+    "8gb|8 gb"
+   ],
+   "precoMin": 750,
+   "excluir": [
+    "16gb"
+   ]
+  },
+  {
+   "id": "rtx-4060-ti-16gb",
+   "nome": "GeForce RTX 4060 Ti 16GB",
+   "categoria": "placas-de-video",
+   "marca": "NVIDIA",
+   "busca": "rtx 4060 ti 16gb",
+   "incluir": [
+    "4060 ti",
+    "16gb|16 gb"
+   ],
+   "precoMin": 750,
+   "excluir": [
+    "8gb"
+   ]
+  },
+  {
+   "id": "rtx-4070",
+   "nome": "GeForce RTX 4070",
+   "categoria": "placas-de-video",
+   "marca": "NVIDIA",
+   "busca": "rtx 4070",
+   "incluir": [
+    "4070"
+   ],
+   "excluir": [
+    "ti",
+    "super"
+   ],
+   "precoMin": 1200
+  },
+  {
+   "id": "rtx-4070-super",
+   "nome": "GeForce RTX 4070 Super",
+   "categoria": "placas-de-video",
+   "marca": "NVIDIA",
+   "busca": "rtx 4070 super",
+   "incluir": [
+    "4070 super"
+   ],
+   "excluir": [
+    "ti"
+   ],
+   "precoMin": 1400
+  },
+  {
+   "id": "rtx-5060",
+   "nome": "GeForce RTX 5060 8GB",
+   "categoria": "placas-de-video",
+   "marca": "NVIDIA",
+   "busca": "rtx 5060",
+   "incluir": [
+    "5060"
+   ],
+   "excluir": [
+    "ti"
+   ],
+   "precoMin": 750,
+   "tags": [
+    "lancamento"
+   ]
+  },
+  {
+   "id": "rtx-5060-ti-8gb",
+   "nome": "GeForce RTX 5060 Ti 8GB",
+   "categoria": "placas-de-video",
+   "marca": "NVIDIA",
+   "busca": "rtx 5060 ti 8gb",
+   "incluir": [
+    "5060 ti",
+    "8gb|8 gb"
+   ],
+   "precoMin": 1000,
+   "tags": [
+    "lancamento"
+   ],
+   "excluir": [
+    "16gb"
+   ]
+  },
+  {
+   "id": "rtx-5060-ti-16gb",
+   "nome": "GeForce RTX 5060 Ti 16GB",
+   "categoria": "placas-de-video",
+   "marca": "NVIDIA",
+   "busca": "rtx 5060 ti 16gb",
+   "incluir": [
+    "5060 ti",
+    "16gb|16 gb"
+   ],
+   "precoMin": 1000,
+   "tags": [
+    "lancamento"
+   ],
+   "excluir": [
+    "8gb"
+   ]
+  },
+  {
+   "id": "rtx-5070",
+   "nome": "GeForce RTX 5070 12GB",
+   "categoria": "placas-de-video",
+   "marca": "NVIDIA",
+   "busca": "rtx 5070",
+   "incluir": [
+    "5070"
+   ],
+   "excluir": [
+    "ti"
+   ],
+   "precoMin": 1500,
+   "tags": [
+    "lancamento"
+   ]
+  },
+  {
+   "id": "rtx-5070-ti",
+   "nome": "GeForce RTX 5070 Ti 16GB",
+   "categoria": "placas-de-video",
+   "marca": "NVIDIA",
+   "busca": "rtx 5070 ti",
+   "incluir": [
+    "5070 ti"
+   ],
+   "precoMin": 2250
+  },
+  {
+   "id": "rtx-5080",
+   "nome": "GeForce RTX 5080 16GB",
+   "categoria": "placas-de-video",
+   "marca": "NVIDIA",
+   "busca": "rtx 5080",
+   "incluir": [
+    "5080"
+   ],
+   "precoMin": 3000
+  },
+  {
+   "id": "rtx-5090",
+   "nome": "GeForce RTX 5090 32GB",
+   "categoria": "placas-de-video",
+   "marca": "NVIDIA",
+   "busca": "rtx 5090",
+   "incluir": [
+    "5090"
+   ],
+   "precoMin": 5500
+  },
+  {
+   "id": "gtx-1650",
+   "nome": "GeForce GTX 1650",
+   "categoria": "placas-de-video",
+   "marca": "NVIDIA",
+   "busca": "gtx 1650",
+   "incluir": [
+    "1650"
+   ],
+   "excluir": [
+    "super",
+    "1650 super"
+   ],
+   "precoMin": 150,
+   "tags": [
+    "entrada"
+   ]
+  },
+  {
+   "id": "rx-580",
+   "nome": "Radeon RX 580 8GB",
+   "categoria": "placas-de-video",
+   "marca": "AMD",
+   "busca": "rx 580 8gb",
+   "incluir": [
+    "rx 580|rx580"
+   ],
+   "excluir": [
+    "2048sp"
+   ],
+   "precoMin": 100,
+   "tags": [
+    "entrada"
+   ]
+  },
+  {
+   "id": "rx-6600",
+   "nome": "Radeon RX 6600 8GB",
+   "categoria": "placas-de-video",
+   "marca": "AMD",
+   "busca": "rx 6600",
+   "incluir": [
+    "rx 6600|rx6600"
+   ],
+   "excluir": [
+    "xt"
+   ],
+   "precoMin": 350,
+   "tags": [
+    "custo-beneficio"
+   ]
+  },
+  {
+   "id": "rx-6650-xt",
+   "nome": "Radeon RX 6650 XT",
+   "categoria": "placas-de-video",
+   "marca": "AMD",
+   "busca": "rx 6650 xt",
+   "incluir": [
+    "6650 xt"
+   ],
+   "precoMin": 450
+  },
+  {
+   "id": "rx-6750-xt",
+   "nome": "Radeon RX 6750 XT",
+   "categoria": "placas-de-video",
+   "marca": "AMD",
+   "busca": "rx 6750 xt",
+   "incluir": [
+    "6750 xt"
+   ],
+   "precoMin": 600
+  },
+  {
+   "id": "rx-7600",
+   "nome": "Radeon RX 7600 8GB",
+   "categoria": "placas-de-video",
+   "marca": "AMD",
+   "busca": "rx 7600",
+   "incluir": [
+    "rx 7600|rx7600"
+   ],
+   "excluir": [
+    "xt"
+   ],
+   "precoMin": 500
+  },
+  {
+   "id": "rx-7700-xt",
+   "nome": "Radeon RX 7700 XT",
+   "categoria": "placas-de-video",
+   "marca": "AMD",
+   "busca": "rx 7700 xt",
+   "incluir": [
+    "7700 xt"
+   ],
+   "precoMin": 900
+  },
+  {
+   "id": "rx-7800-xt",
+   "nome": "Radeon RX 7800 XT",
+   "categoria": "placas-de-video",
+   "marca": "AMD",
+   "busca": "rx 7800 xt",
+   "incluir": [
+    "7800 xt"
+   ],
+   "precoMin": 1150
+  },
+  {
+   "id": "rx-9060-xt-8gb",
+   "nome": "Radeon RX 9060 XT 8GB",
+   "categoria": "placas-de-video",
+   "marca": "AMD",
+   "busca": "rx 9060 xt 8gb",
+   "incluir": [
+    "9060 xt",
+    "8gb|8 gb"
+   ],
+   "precoMin": 800,
+   "tags": [
+    "lancamento"
+   ],
+   "excluir": [
+    "16gb"
+   ]
+  },
+  {
+   "id": "rx-9060-xt-16gb",
+   "nome": "Radeon RX 9060 XT 16GB",
+   "categoria": "placas-de-video",
+   "marca": "AMD",
+   "busca": "rx 9060 xt 16gb",
+   "incluir": [
+    "9060 xt",
+    "16gb|16 gb"
+   ],
+   "precoMin": 800,
+   "tags": [
+    "lancamento"
+   ],
+   "excluir": [
+    "8gb"
+   ]
+  },
+  {
+   "id": "rx-9070-xt",
+   "nome": "Radeon RX 9070 XT 16GB",
+   "categoria": "placas-de-video",
+   "marca": "AMD",
+   "busca": "rx 9070 xt",
+   "incluir": [
+    "9070 xt"
+   ],
+   "precoMin": 1750,
+   "tags": [
+    "lancamento"
+   ]
+  },
+  {
+   "id": "arc-b580",
+   "nome": "Intel Arc B580 12GB",
+   "categoria": "placas-de-video",
+   "marca": "Intel",
+   "busca": "arc b580",
+   "incluir": [
+    "b580"
+   ],
+   "precoMin": 600
+  },
+  {
+   "id": "ryzen-5-5500",
+   "nome": "Ryzen 5 5500",
+   "categoria": "processadores",
+   "marca": "AMD",
+   "busca": "ryzen 5 5500",
+   "incluir": [
+    "ryzen",
+    "5500"
+   ],
+   "excluir": [
+    "5500x3d",
+    "5500u",
+    "5500gt"
+   ],
+   "precoMin": 125,
+   "tags": [
+    "entrada"
+   ]
+  },
+  {
+   "id": "ryzen-5-5600",
+   "nome": "Ryzen 5 5600",
+   "categoria": "processadores",
+   "marca": "AMD",
+   "busca": "ryzen 5 5600",
+   "incluir": [
+    "ryzen",
+    "5600"
+   ],
+   "excluir": [
+    "5600x",
+    "5600g",
+    "5600gt",
+    "5600xt",
+    "5600x3d",
+    "5600t",
+    "5600h",
+    "5600u"
+   ],
+   "precoMin": 175,
+   "tags": [
+    "custo-beneficio"
+   ]
+  },
+  {
+   "id": "ryzen-5-5600x",
+   "nome": "Ryzen 5 5600X",
+   "categoria": "processadores",
+   "marca": "AMD",
+   "busca": "ryzen 5 5600x",
+   "incluir": [
+    "5600x"
+   ],
+   "excluir": [
+    "x3d"
+   ],
+   "precoMin": 200
+  },
+  {
+   "id": "ryzen-7-5700x",
+   "nome": "Ryzen 7 5700X",
+   "categoria": "processadores",
+   "marca": "AMD",
+   "busca": "ryzen 7 5700x",
+   "incluir": [
+    "5700x"
+   ],
+   "excluir": [
+    "x3d"
+   ],
+   "precoMin": 275
+  },
+  {
+   "id": "ryzen-7-5700x3d",
+   "nome": "Ryzen 7 5700X3D",
+   "categoria": "processadores",
+   "marca": "AMD",
+   "busca": "ryzen 7 5700x3d",
+   "incluir": [
+    "5700x3d|5700 x3d"
+   ],
+   "precoMin": 400
+  },
+  {
+   "id": "ryzen-7-5800x3d",
+   "nome": "Ryzen 7 5800X3D",
+   "categoria": "processadores",
+   "marca": "AMD",
+   "busca": "ryzen 7 5800x3d",
+   "incluir": [
+    "5800x3d|5800 x3d"
+   ],
+   "precoMin": 500
+  },
+  {
+   "id": "ryzen-5-7600",
+   "nome": "Ryzen 5 7600",
+   "categoria": "processadores",
+   "marca": "AMD",
+   "busca": "ryzen 5 7600",
+   "incluir": [
+    "ryzen",
+    "7600"
+   ],
+   "excluir": [
+    "7600x",
+    "7600x3d",
+    "rx"
+   ],
+   "precoMin": 325
+  },
+  {
+   "id": "ryzen-5-9600x",
+   "nome": "Ryzen 5 9600X",
+   "categoria": "processadores",
+   "marca": "AMD",
+   "busca": "ryzen 5 9600x",
+   "incluir": [
+    "9600x"
+   ],
+   "precoMin": 450
+  },
+  {
+   "id": "ryzen-7-7800x3d",
+   "nome": "Ryzen 7 7800X3D",
+   "categoria": "processadores",
+   "marca": "AMD",
+   "busca": "ryzen 7 7800x3d",
+   "incluir": [
+    "7800x3d|7800 x3d"
+   ],
+   "precoMin": 800
+  },
+  {
+   "id": "ryzen-7-9800x3d",
+   "nome": "Ryzen 7 9800X3D",
+   "categoria": "processadores",
+   "marca": "AMD",
+   "busca": "ryzen 7 9800x3d",
+   "incluir": [
+    "9800x3d|9800 x3d"
+   ],
+   "precoMin": 1100,
+   "tags": [
+    "topo"
+   ]
+  },
+  {
+   "id": "i3-12100f",
+   "nome": "Core i3-12100F",
+   "categoria": "processadores",
+   "marca": "Intel",
+   "busca": "i3 12100f",
+   "incluir": [
+    "12100f"
+   ],
+   "precoMin": 125,
+   "tags": [
+    "entrada"
+   ]
+  },
+  {
+   "id": "i5-12400f",
+   "nome": "Core i5-12400F",
+   "categoria": "processadores",
+   "marca": "Intel",
+   "busca": "i5 12400f",
+   "incluir": [
+    "12400f"
+   ],
+   "precoMin": 200,
+   "tags": [
+    "custo-beneficio"
+   ]
+  },
+  {
+   "id": "i5-13400f",
+   "nome": "Core i5-13400F",
+   "categoria": "processadores",
+   "marca": "Intel",
+   "busca": "i5 13400f",
+   "incluir": [
+    "13400f"
+   ],
+   "precoMin": 300
+  },
+  {
+   "id": "i5-14400f",
+   "nome": "Core i5-14400F",
+   "categoria": "processadores",
+   "marca": "Intel",
+   "busca": "i5 14400f",
+   "incluir": [
+    "14400f"
+   ],
+   "precoMin": 350
+  },
+  {
+   "id": "i7-14700k",
+   "nome": "Core i7-14700K/KF",
+   "categoria": "processadores",
+   "marca": "Intel",
+   "busca": "i7 14700k",
+   "incluir": [
+    "14700k|14700kf"
+   ],
+   "precoMin": 700
+  },
+  {
+   "id": "ultra-7-265k",
+   "nome": "Core Ultra 7 265K/KF",
+   "categoria": "processadores",
+   "marca": "Intel",
+   "busca": "core ultra 7 265k",
+   "incluir": [
+    "265k|265kf"
+   ],
+   "precoMin": 650
+  },
+  {
+   "id": "mobo-a520",
+   "nome": "Placa-mãe A520 (AM4)",
+   "categoria": "placas-mae",
+   "marca": null,
+   "busca": "placa mae a520",
+   "incluir": [
+    "a520"
+   ],
+   "precoMin": 100,
+   "tags": [
+    "am4"
+   ]
+  },
+  {
+   "id": "mobo-b450",
+   "nome": "Placa-mãe B450 (AM4)",
+   "categoria": "placas-mae",
+   "marca": null,
+   "busca": "placa mae b450",
+   "incluir": [
+    "b450"
+   ],
+   "precoMin": 100,
+   "tags": [
+    "am4"
+   ]
+  },
+  {
+   "id": "mobo-b550",
+   "nome": "Placa-mãe B550 (AM4)",
+   "categoria": "placas-mae",
+   "marca": null,
+   "busca": "placa mae b550",
+   "incluir": [
+    "b550"
+   ],
+   "precoMin": 175,
+   "tags": [
+    "am4"
+   ]
+  },
+  {
+   "id": "mobo-a620",
+   "nome": "Placa-mãe A620 (AM5)",
+   "categoria": "placas-mae",
+   "marca": null,
+   "busca": "placa mae a620",
+   "incluir": [
+    "a620"
+   ],
+   "precoMin": 200,
+   "tags": [
+    "am5"
+   ]
+  },
+  {
+   "id": "mobo-b650",
+   "nome": "Placa-mãe B650 (AM5)",
+   "categoria": "placas-mae",
+   "marca": null,
+   "busca": "placa mae b650",
+   "incluir": [
+    "b650"
+   ],
+   "excluir": [
+    "b650e"
+   ],
+   "precoMin": 275,
+   "tags": [
+    "am5"
+   ]
+  },
+  {
+   "id": "mobo-x870",
+   "nome": "Placa-mãe X870/X870E (AM5)",
+   "categoria": "placas-mae",
+   "marca": null,
+   "busca": "placa mae x870",
+   "incluir": [
+    "x870"
+   ],
+   "precoMin": 600,
+   "tags": [
+    "am5"
+   ]
+  },
+  {
+   "id": "mobo-h610",
+   "nome": "Placa-mãe H610 (LGA1700)",
+   "categoria": "placas-mae",
+   "marca": null,
+   "busca": "placa mae h610",
+   "incluir": [
+    "h610"
+   ],
+   "precoMin": 125,
+   "tags": [
+    "lga1700"
+   ]
+  },
+  {
+   "id": "mobo-b760",
+   "nome": "Placa-mãe B760 (LGA1700)",
+   "categoria": "placas-mae",
+   "marca": null,
+   "busca": "placa mae b760",
+   "incluir": [
+    "b760"
+   ],
+   "precoMin": 225,
+   "tags": [
+    "lga1700"
+   ]
+  },
+  {
+   "id": "ddr4-8gb",
+   "nome": "Memória DDR4 8GB",
+   "categoria": "memorias",
+   "marca": null,
+   "busca": "memoria ddr4 8gb",
+   "incluir": [
+    "ddr4",
+    "8gb"
+   ],
+   "excluir": [
+    "2x8",
+    "2x8gb",
+    "16gb",
+    "32gb",
+    "2x4"
+   ],
+   "precoMin": 30
+  },
+  {
+   "id": "ddr4-16gb",
+   "nome": "Memória DDR4 16GB (1x16 ou 2x8)",
+   "categoria": "memorias",
+   "marca": null,
+   "busca": "memoria ddr4 16gb",
+   "incluir": [
+    "ddr4",
+    "16gb"
+   ],
+   "excluir": [
+    "32gb",
+    "2x16",
+    "64gb"
+   ],
+   "precoMin": 60,
+   "tags": [
+    "custo-beneficio"
+   ]
+  },
+  {
+   "id": "ddr4-32gb",
+   "nome": "Memória DDR4 32GB (kit)",
+   "categoria": "memorias",
+   "marca": null,
+   "busca": "memoria ddr4 32gb",
+   "incluir": [
+    "ddr4",
+    "32gb"
+   ],
+   "excluir": [
+    "64gb",
+    "2x32"
+   ],
+   "precoMin": 125
+  },
+  {
+   "id": "ddr5-16gb",
+   "nome": "Memória DDR5 16GB",
+   "categoria": "memorias",
+   "marca": null,
+   "busca": "memoria ddr5 16gb",
+   "incluir": [
+    "ddr5",
+    "16gb"
+   ],
+   "excluir": [
+    "32gb",
+    "2x16"
+   ],
+   "precoMin": 90
+  },
+  {
+   "id": "ddr5-32gb",
+   "nome": "Memória DDR5 32GB (kit)",
+   "categoria": "memorias",
+   "marca": null,
+   "busca": "memoria ddr5 32gb",
+   "incluir": [
+    "ddr5",
+    "32gb"
+   ],
+   "excluir": [
+    "64gb",
+    "2x32"
+   ],
+   "precoMin": 175
+  },
+  {
+   "id": "ssd-nvme-500gb",
+   "nome": "SSD NVMe 500GB/512GB",
+   "categoria": "armazenamento",
+   "marca": null,
+   "busca": "ssd nvme 500gb",
+   "incluir": [
+    "nvme|m 2",
+    "500gb|512gb"
+   ],
+   "excluir": [
+    "sata",
+    "hd"
+   ],
+   "precoMin": 50
+  },
+  {
+   "id": "ssd-nvme-1tb",
+   "nome": "SSD NVMe 1TB",
+   "categoria": "armazenamento",
+   "marca": null,
+   "busca": "ssd nvme 1tb",
+   "incluir": [
+    "nvme|m 2",
+    "1tb"
+   ],
+   "excluir": [
+    "sata",
+    "hd",
+    "2tb"
+   ],
+   "precoMin": 100,
+   "tags": [
+    "custo-beneficio"
+   ]
+  },
+  {
+   "id": "ssd-nvme-2tb",
+   "nome": "SSD NVMe 2TB",
+   "categoria": "armazenamento",
+   "marca": null,
+   "busca": "ssd nvme 2tb",
+   "incluir": [
+    "nvme|m 2",
+    "2tb"
+   ],
+   "excluir": [
+    "sata",
+    "hd",
+    "4tb"
+   ],
+   "precoMin": 200
+  },
+  {
+   "id": "ssd-sata-480gb",
+   "nome": "SSD SATA 480GB/512GB",
+   "categoria": "armazenamento",
+   "marca": null,
+   "busca": "ssd sata 480gb",
+   "incluir": [
+    "ssd",
+    "480gb|512gb|500gb"
+   ],
+   "excluir": [
+    "nvme",
+    "m 2",
+    "pcie"
+   ],
+   "precoMin": 40,
+   "tags": [
+    "entrada"
+   ]
+  },
+  {
+   "id": "fonte-550-600w",
+   "nome": "Fonte 550W–600W",
+   "categoria": "fontes",
+   "marca": null,
+   "busca": "fonte 600w 80 plus",
+   "incluir": [
+    "fonte",
+    "550w|600w"
+   ],
+   "precoMin": 75
+  },
+  {
+   "id": "fonte-650w",
+   "nome": "Fonte 650W",
+   "categoria": "fontes",
+   "marca": null,
+   "busca": "fonte 650w 80 plus",
+   "incluir": [
+    "fonte",
+    "650w"
+   ],
+   "precoMin": 100
+  },
+  {
+   "id": "fonte-750w",
+   "nome": "Fonte 750W",
+   "categoria": "fontes",
+   "marca": null,
+   "busca": "fonte 750w 80 plus",
+   "incluir": [
+    "fonte",
+    "750w"
+   ],
+   "precoMin": 150,
+   "tags": [
+    "custo-beneficio"
+   ]
+  },
+  {
+   "id": "fonte-850w",
+   "nome": "Fonte 850W",
+   "categoria": "fontes",
+   "marca": null,
+   "busca": "fonte 850w 80 plus",
+   "incluir": [
+    "fonte",
+    "850w"
+   ],
+   "precoMin": 200
+  },
+  {
+   "id": "fonte-1000w",
+   "nome": "Fonte 1000W+",
+   "categoria": "fontes",
+   "marca": null,
+   "busca": "fonte 1000w",
+   "incluir": [
+    "fonte",
+    "1000w|1050w|1200w"
+   ],
+   "precoMin": 300
+  },
+  {
+   "id": "monitor-24-144hz",
+   "nome": "Monitor 24\" 144Hz+ Full HD",
+   "categoria": "monitores",
+   "marca": null,
+   "busca": "monitor 24 144hz",
+   "incluir": [
+    "monitor",
+    "144hz|165hz|180hz|170hz|200hz",
+    "24|23 8|24 5|23 6|23 5"
+   ],
+   "excluir": [
+    "27",
+    "32",
+    "2k",
+    "qhd"
+   ],
+   "precoMin": 200
+  },
+  {
+   "id": "monitor-27-qhd",
+   "nome": "Monitor 27\" QHD (2K)",
+   "categoria": "monitores",
+   "marca": null,
+   "busca": "monitor 27 2k 165hz",
+   "incluir": [
+    "monitor",
+    "27",
+    "2k|qhd|1440p|2560x1440|2560"
+   ],
+   "excluir": [
+    "4k"
+   ],
+   "precoMin": 400
+  },
+  {
+   "id": "water-cooler-240",
+   "nome": "Water cooler 240mm",
+   "categoria": "refrigeracao",
+   "marca": null,
+   "busca": "water cooler 240mm",
+   "incluir": [
+    "water cooler|watercooler|water-cooler",
+    "240mm|240"
+   ],
+   "precoMin": 75
+  },
+  {
+   "id": "water-cooler-360",
+   "nome": "Water cooler 360mm",
+   "categoria": "refrigeracao",
+   "marca": null,
+   "busca": "water cooler 360mm",
+   "incluir": [
+    "water cooler|watercooler|water-cooler",
+    "360mm|360"
+   ],
+   "precoMin": 150
+  },
+  {
+   "id": "air-cooler-torre",
+   "nome": "Air cooler (torre) para CPU",
+   "categoria": "refrigeracao",
+   "marca": null,
+   "busca": "air cooler processador",
+   "incluir": [
+    "air cooler|cooler para processador|cooler processador"
+   ],
+   "excluir": [
+    "water",
+    "fan"
+   ],
+   "precoMin": 20
+  }
+ ]
+}

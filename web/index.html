@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Radar4Gamers · Radar de preços de hardware</title>
+  <meta name="description" content="Ferramenta interna da 4Gamers: preços de peças de hardware novas e usadas em várias lojas, com histórico diário e média de preço.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0b0e17">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Radar4Gamers">
+  <meta property="og:title" content="Radar4Gamers">
+  <meta property="og:description" content="Onde a peça está mais barata hoje — e quanto ela costuma custar.">
+  <meta property="og:image" content="icones/imagem-compartilhamento-1200x630.png">
+  <link rel="icon" href="icones/favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="icones/favicon.ico">
+  <link rel="apple-touch-icon" href="icones/icone-apple-touch-180x180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" href="fontes/rubik.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fontes/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="sr" href="#principal">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <a class="topo__logo" href="#/produtos" aria-label="Radar4Gamers — início">
+      <img src="icones/logo-horizontal-fundo-escuro.svg" alt="Radar4Gamers" width="137" height="34">
+    </a>
+    <form class="busca" id="busca-form" role="search" autocomplete="off">
+      <svg class="busca__icone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <label class="sr" for="busca">Buscar peça</label>
+      <input id="busca" type="search" placeholder="Buscar peça, modelo ou marca… (ex.: rtx 5060, b550, ddr5 32gb)" enterkeyhint="search">
+      <button type="button" class="busca__limpar" id="busca-limpar" aria-label="Limpar busca" data-som="fechar">✕</button>
+      <kbd class="busca__dica">/</kbd>
+    </form>
+    <div class="topo__acoes">
+      <button class="btn-icone" id="btn-instalar" hidden title="Instalar o app">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span class="txt">Instalar</span>
+      </button>
+      <button class="btn-icone" id="btn-favs" title="Favoritos">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="txt">Favoritos</span><span class="contador" id="contador-favs"></span>
+      </button>
+      <button class="btn-icone" id="btn-som" aria-pressed="true" title="Sons" data-som="nenhum"></button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="lateral" aria-label="Categorias">
+      <p class="lateral__titulo">Categorias</p>
+      <nav id="cats"></nav>
+      <hr>
+      <div class="cartao-lateral" id="status"></div>
+      <div class="cartao-lateral">
+        <strong>Viu um preço bom?</strong>
+        Terabyte, Pichau e Gigantec não liberam coleta automática. Abra a peça e use <em>Registrar preço visto</em>: ele entra no histórico do dia.
+      </div>
+    </aside>
+    <main class="principal" id="principal" tabindex="-1"></main>
+  </div>
+
+  <div class="veu" id="veu"></div>
+  <aside class="gaveta" id="gaveta" role="dialog" aria-modal="true" aria-label="Detalhes do produto"></aside>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <div class="offline">Sem conexão — mostrando os últimos dados salvos</div>
+  <noscript><p style="padding:40px;text-align:center">O Radar4Gamers precisa de JavaScript ligado.</p></noscript>
+</body>
+</html>

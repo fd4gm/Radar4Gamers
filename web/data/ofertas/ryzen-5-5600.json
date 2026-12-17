@@ -1,0 +1,30 @@
+{
+ "produto": "ryzen-5-5600",
+ "atualizadoEm": "2026-12-17T18:13:18.587Z",
+ "ofertas": [
+  {
+   "id": "kabum-1059154",
+   "fonte": "kabum",
+   "titulo": "Processador Amd Ryzen 5 5600 Socket Am4 / 3.5ghz / 35mb",
+   "preco": 2071.38,
+   "precoPrazo": null,
+   "precoAntigo": null,
+   "condicao": "novo",
+   "estado": "Novo",
+   "url": "https://www.kabum.com.br/produto/1059154/processador-amd-ryzen-5-5600-socket-am4-3-5ghz-35mb",
+   "imagem": "https://images.kabum.com.br/produtos/fotos/sync_mirakl/1059154/xlarge/Processador-Amd-Ryzen-5-5600-Socket-Am4-3-5ghz-35mb_1784294626.jpg",
+   "uf": null,
+   "cidade": null,
+   "categoriaFonte": "Hardware/Processadores/Processador AMD/Ryzen",
+   "loja": "TRUEX INFORMATICA E HARDWARE",
+   "marca": "AMD",
+   "entrega": false,
+   "freteGratis": false,
+   "avaliacao": null,
+   "primeiroVisto": "2026-12-17",
+   "vistoEm": "2026-12-17",
+   "precoVisto": null,
+   "ativo": true
+  }
+ ]
+}

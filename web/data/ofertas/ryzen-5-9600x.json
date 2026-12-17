@@ -1,0 +1,27 @@
+{
+ "produto": "ryzen-5-9600x",
+ "atualizadoEm": "2026-12-17T18:13:39.761Z",
+ "ofertas": [
+  {
+   "id": "patoloco-processador-amd-ryzen-5-9600x-39-ghz-54-ghz-cache-32-mb-6-nucleos-12-threads-am5",
+   "fonte": "patoloco",
+   "titulo": "Processador AMD Ryzen 5 9600X, 3.9 GHz (5.4 GHz), Cache 32 MB, 6 Núcleos, 12 Threads, AM5 - 100-100001405WOF",
+   "preco": 1836.16,
+   "precoPrazo": 2160.24,
+   "precoAntigo": 2511.84,
+   "condicao": "novo",
+   "estado": "Novo",
+   "url": "https://patoloco.com.br/processador-amd-ryzen-5-9600x-39-ghz-54-ghz-cache-32-mb-6-nucleos-12-threads-am5-100-100001405wof",
+   "imagem": "https://patoloco.com.br/resize/imagecache/f0b32bfa214afb6da0fffa9b74677f73.jpeg",
+   "uf": "SP",
+   "cidade": null,
+   "categoriaFonte": null,
+   "loja": "Patoloco",
+   "entrega": true,
+   "primeiroVisto": "2026-12-17",
+   "vistoEm": "2026-12-17",
+   "precoVisto": null,
+   "ativo": true
+  }
+ ]
+}

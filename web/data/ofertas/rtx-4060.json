@@ -1,0 +1,30 @@
+{
+ "produto": "rtx-4060",
+ "atualizadoEm": "2026-12-17T18:11:59.757Z",
+ "ofertas": [
+  {
+   "id": "kabum-1097436",
+   "fonte": "kabum",
+   "titulo": "Placa De Vídeo PCyes Nvidia Geforce RTX 4060, Gddr6, 8GB, 128-bit, Dual Fan, Preta, Ray Tracing",
+   "preco": 3462.89,
+   "precoPrazo": 3569.99,
+   "precoAntigo": null,
+   "condicao": "novo",
+   "estado": "Novo",
+   "url": "https://www.kabum.com.br/produto/1097436/placa-de-video-pcyes-nvidia-geforce-rtx-4060-gddr6-8gb-128-bit-dual-fan-preta-ray-tracing",
+   "imagem": "https://images.kabum.com.br/produtos/fotos/sync_mirakl/1097436/xlarge/Placa-De-V-deo-PCyes-Nvidia-Geforce-RTX-4060-Gddr6-8GB-128-bit-Dual-Fan-Preta-Ray-Tracing_1796755726.jpg",
+   "uf": null,
+   "cidade": null,
+   "categoriaFonte": "Hardware/Placa de vídeo (VGA)/Placa de vídeo Nvidia",
+   "loja": "AAZ DISTRIBUIDORA DE INFORMATICA",
+   "marca": "PCYES",
+   "entrega": false,
+   "freteGratis": false,
+   "avaliacao": null,
+   "primeiroVisto": "2026-12-17",
+   "vistoEm": "2026-12-17",
+   "precoVisto": null,
+   "ativo": true
+  }
+ ]
+}

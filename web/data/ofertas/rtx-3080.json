@@ -1,0 +1,30 @@
+{
+ "produto": "rtx-3080",
+ "atualizadoEm": "2026-12-17T18:11:56.295Z",
+ "ofertas": [
+  {
+   "id": "kabum-210818",
+   "fonte": "kabum",
+   "titulo": "Placa de Vídeo Palit NVIDIA GeForce RTX 3080 Gamingpro, 10GB GDDR6X - NED3080019IA-132AA",
+   "preco": 6999.99,
+   "precoPrazo": null,
+   "precoAntigo": null,
+   "condicao": "novo",
+   "estado": "Novo",
+   "url": "https://www.kabum.com.br/produto/210818/placa-de-video-palit-nvidia-geforce-rtx-3080-gamingpro-10gb-gddr6x-ned3080019ia-132aa",
+   "imagem": "https://images.kabum.com.br/produtos/fotos/sync_mirakl/210818/xlarge/Placa-de-V-deo-Palit-NVIDIA-GeForce-RTX-3080-Gamingpro-10GB-GDDR6X-NED3080019IA-132AA_1766864019.jpg",
+   "uf": null,
+   "cidade": null,
+   "categoriaFonte": "Hardware/Placa de vídeo (VGA)/Placa de vídeo Nvidia",
+   "loja": "Play Jogos e Diversões LTDA",
+   "marca": "PALIT",
+   "entrega": false,
+   "freteGratis": false,
+   "avaliacao": 5,
+   "primeiroVisto": "2026-12-17",
+   "vistoEm": "2026-12-17",
+   "precoVisto": null,
+   "ativo": true
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "produto": "rx-6750-xt",
+ "atualizadoEm": "2026-12-17T18:12:50.866Z",
+ "ofertas": [
+  {
+   "id": "kabum-510975",
+   "fonte": "kabum",
+   "titulo": "Placa De Vídeo RX 6750 XT Mech 2x 12G V1 Radeon, 12GB, GDDR6, Freesync, Dual Fan",
+   "preco": 6299.2,
+   "precoPrazo": 6999.11,
+   "precoAntigo": null,
+   "condicao": "novo",
+   "estado": "Novo",
+   "url": "https://www.kabum.com.br/produto/510975/placa-de-video-rx-6750-xt-mech-2x-12g-v1-radeon-12gb-gddr6-freesync-dual-fan",
+   "imagem": "https://images.kabum.com.br/produtos/fotos/sync_mirakl/510975/Placa-De-V-deo-RX-6750-XT-Mech-2x-12G-V1-Radeon-12GB-GDDR6-Freesync-Dual-Fan_1701109101_gg.jpg",
+   "uf": null,
+   "cidade": null,
+   "categoriaFonte": "Hardware/Placa de vídeo (VGA)/Placa de vídeo AMD",
+   "loja": "CREATIVE TECNOLOGIA",
+   "marca": "RX",
+   "entrega": true,
+   "freteGratis": true,
+   "avaliacao": null,
+   "primeiroVisto": "2026-12-17",
+   "vistoEm": "2026-12-17",
+   "precoVisto": null,
+   "ativo": true
+  }
+ ]
+}

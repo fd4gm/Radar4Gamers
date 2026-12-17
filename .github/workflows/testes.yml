@@ -1,0 +1,24 @@
+name: Testes
+
+on:
+  push:
+    branches: [main]
+    paths: ['coletor/**', 'mcp/**', 'package*.json', '.github/workflows/testes.yml']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - name: JSON do catálogo válido
+        run: node -e "JSON.parse(require('fs').readFileSync('web/data/catalogo.json','utf8'))"

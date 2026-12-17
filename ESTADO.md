@@ -1,0 +1,78 @@
+# ESTADO do Radar4Gamers
+
+> Leia isto primeiro. Atualize a cada commit. Última atualização: 17/12/2026.
+
+## O que é
+
+Site/PWA interno da 4Gamers que junta preços de peças de hardware (novas e usadas) de várias lojas,
+guarda o histórico diário (mín., p25, mediana, média, p75, máx.) e mostra onde está mais barato.
+GitHub Pages: https://fd4gm.github.io/Radar4Gamers/ (repo público `fd4gm/Radar4Gamers`).
+Dados coletados por robô (GitHub Actions 08h10/18h10 BRT, ou PC da loja) e salvos como JSON no repo.
+
+## Onde fica cada coisa
+
+| Caminho | O que é |
+|---|---|
+| `web/` | Site (HTML/CSS/JS puros, sem build). `js/app.js` = app inteiro (rotas por hash, filtros, painel). |
+| `web/js/config.js` | Lojas (nome, cor, URL de busca), repo do GitHub, ícones SVG. |
+| `web/js/sons.js` | SFX com variações sorteadas; `web/sfx/*.mp3`. |
+| `web/js/grafico.js` | Sparkline e gráfico de histórico em SVG puro. |
+| `web/sw.js` | Service worker (app cache-first, dados network-first). **Suba `VERSAO` ao mudar arquivos do app.** Não registra em localhost (use `?sw=1` para testar). |
+| `web/data/catalogo.json` | Categorias + produtos monitorados (**edite aqui**). Regras: `busca`, `incluir`, `excluir`, `precoMin`, `prefixoBusca` (por categoria/fonte), `categoriasFonte`. |
+| `web/data/indice.json` | Resumo gerado (preço atual, médias, `refMin*`, série de 30 dias, status das fontes). |
+| `web/data/historico/<id>.json` | Histórico diário por produto (compacto). |
+| `web/data/ofertas/<id>.json` | Anúncios atuais por produto (com `primeiroVisto`, `vistoEm`, `precoVisto`). |
+| `web/data/todas-ofertas.json` | Todas as ofertas compactas (até 60 por produto) para a aba "Todas as ofertas". |
+| `coletor/coletar.mjs` | Ponto de entrada (`--produto`, `--categoria`, `--fonte`, `--limite`, `--sem-salvar`, `--reindexar`). |
+| `coletor/fontes/` | `olx`, `kabum`, `patoloco`, `mercadolivre` (API oficial), `feeds` (XML/CSV/JSON via `feeds.json`). |
+| `coletor/lib/` | texto/filtro, estatísticas, índice, http, env, issue. |
+| `coletor/registrar-preco.mjs`, `adicionar-produto.mjs` | Usados pelos formulários (issues) e pela linha de comando. |
+| `coletor/testes/` | `npm test` (node:test). |
+| `mcp/servidor.mjs` | MCP: buscar_precos, historico_produto, ofertas_produto, achados, listar_categorias_e_produtos, registrar_preco, coletar_agora. `.mcp.json` registra no Claude Code. |
+| `.github/workflows/` | `coletar.yml` (cron + manual, chama pages), `pages.yml` (deploy), `testes.yml`, `formularios.yml` (issues → dados). |
+| `.github/ISSUE_TEMPLATE/` | Formulários "Registrar preço visto" e "Monitorar nova peça". |
+| `scripts/servir.mjs` | Servidor local (`npm run servir`, porta 5173). `.claude/launch.json` aponta para ele. |
+| `scripts/agendar-windows.ps1` | Agenda coleta no Windows (não foi executado). |
+| `Radar4Gamers-kit-web-pwa/` | Kit de marca original. Cópias em `web/icones/`. |
+
+## Decisões
+
+- **Nunca contornar anti-robô.** Lojas que bloqueiam entram por API oficial, feed autorizado ou registro manual.
+- **OLX**: HTML público traz JSON dos anúncios (`subject`, `priceValue`, `url`, `locationDetails.uf`, condição em `properties`).
+  Funcionou nas primeiras consultas e depois passou a responder 403 com desafio Cloudflare (17/12/2026, deste PC).
+  O coletor tenta 1x por rodada; se bloquear, marca "bloqueado" e mantém as ofertas antigas por até 7 dias.
+- **Mercado Livre**: sem login a API dá 403 e o site pede verificação de conta. Só via API oficial
+  (`ML_CLIENT_ID`, `ML_CLIENT_SECRET`, `ML_REFRESH_TOKEN`; refresh token é rotativo → `.ml-refresh-token` + `GH_PAT`).
+  Tenta `/sites/MLB/search`; se 403, cai para `/products/search` + `/products/{id}/items`.
+- **KaBuM**: `__NEXT_DATA__` → `props.pageProps.data.catalogServer.data`. Preço = `priceWithDiscount` (PIX). Filtra por
+  categoria da KaBuM (`categoriasFonte.kabum`) porque a busca devolve muitos PCs montados. GPUs e CPUs usam
+  `prefixoBusca` ("placa de video", "processador"). Inclui marketplace (vendedores como Terabyte, Gigantec aparecem lá).
+- **Patoloco**: `<article class="product">`, preço em `.price-new .h1` (à vista PIX), `product-unavailable` = pula.
+- **Terabyte, Pichau, Gigantec**: 403 Cloudflare para robô → só link de busca, feed (`feeds.json`) ou registro manual.
+- Histórico: 1 registro por dia por grupo (todos/novo/usado/fontes). Se rodar 2x no dia, o dia = união das ofertas vistas no dia.
+- Outliers: depois do filtro por palavras, descarta < 35% ou > 250% da mediana (separado novo/usado). Sem teto fixo de preço
+  (RAM e GPU subiram muito em 2026; tetos fixos descartavam anúncios legítimos).
+- Variantes de VRAM viraram produtos separados (5060 Ti, 4060 Ti, 9060 XT em 8GB/16GB).
+- Selo "abaixo/acima do normal" = menor preço de hoje vs. média dos **menores** preços dos dias anteriores (`refMin`).
+  Sem dias anteriores = sem selo. Aba "Achados" = oferta ≥ 15% abaixo da mediana do dia (mesma condição).
+- Formulários por issue só são processados se o autor for OWNER/MEMBER/COLLABORATOR (repo público).
+  O workflow reconhece pelo título (`[preço]` / `[novo produto]`) porque labels inexistentes são ignoradas.
+- Commits feitos com GITHUB_TOKEN não disparam outros workflows → `coletar.yml` e `formularios.yml` chamam `pages.yml` via `workflow_call`.
+
+## Feito
+
+- [x] Coletor: KaBuM, Patoloco, OLX (bloqueada no momento), Mercado Livre (aguardando chaves), feeds genéricos, registro manual
+- [x] Catálogo com 72 peças em 8 categorias; primeira coleta 17/12/2026 (~1.400 ofertas)
+- [x] Site PWA: busca, categorias, filtros (condição, loja, UF, faixa de preço, abaixo do normal), 6 ordenações,
+      abas Produtos / Todas as ofertas / Achados / Favoritos, painel com gráfico + tabela por loja + ofertas, alertas de preço
+- [x] SFX com variações, toggle de som
+- [x] MCP, workflows, issue forms, README com tutorial, testes (12 passando)
+
+## Falta / próximos passos
+
+- [ ] **Usuário**: ativar Pages (Settings → Pages → Source: GitHub Actions) se o deploy falhar
+- [ ] **Usuário**: criar app do Mercado Livre e cadastrar segredos (README §6)
+- [ ] **Usuário**: conseguir feed de afiliado/loja para Terabyte, Pichau, Gigantec (README §7)
+- [ ] Verificar se a coleta no GitHub Actions (IPs da Azure) passa na KaBuM/Patoloco; se não, usar `scripts/agendar-windows.ps1`
+- [ ] Médias ficam boas após ~1–2 semanas de histórico
+- [ ] Ajustar `incluir`/`excluir` de peças que pegarem anúncio errado

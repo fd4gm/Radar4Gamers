@@ -1,0 +1,30 @@
+{
+ "produto": "ryzen-5-5600x",
+ "atualizadoEm": "2026-12-17T18:13:21.951Z",
+ "ofertas": [
+  {
+   "id": "kabum-161618",
+   "fonte": "kabum",
+   "titulo": "Processador AMD Ryzen 5 5600X, 3.7GHz, Cache 32MB, AM4, 6 Núcleos,  12 Threads - 100-100000065BOX",
+   "preco": 1889.99,
+   "precoPrazo": null,
+   "precoAntigo": null,
+   "condicao": "novo",
+   "estado": "Novo",
+   "url": "https://www.kabum.com.br/produto/161618/processador-amd-ryzen-5-5600x-3-7ghz-cache-32mb-am4-6-nucleos-12-threads-100-100000065box",
+   "imagem": "https://images.kabum.com.br/produtos/fotos/sync_mirakl/161618/xlarge/Processador-AMD-Ryzen-5-5600X-3-7GHz-Cache-32MB-AM4-6-N-cleos-12-Threads-100-100000065BOX_1797045515.jpg",
+   "uf": null,
+   "cidade": null,
+   "categoriaFonte": "Hardware/Processadores/Processador AMD/Ryzen",
+   "loja": "J&J",
+   "marca": "AMD",
+   "entrega": true,
+   "freteGratis": true,
+   "avaliacao": 5,
+   "primeiroVisto": "2026-12-17",
+   "vistoEm": "2026-12-17",
+   "precoVisto": null,
+   "ativo": true
+  }
+ ]
+}

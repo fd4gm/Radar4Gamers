@@ -1,0 +1,47 @@
+name: Registrar preço visto
+description: Viu um preço numa loja que o robô não coleta (Terabyte, Pichau, Gigantec, loja física…)? Registre aqui e ele entra no histórico do dia.
+title: "[preço] "
+labels: [registrar-preco]
+body:
+  - type: input
+    id: produto
+    attributes:
+      label: Produto (id)
+      description: O id aparece no link da peça no Radar (ex.: rtx-5060, ryzen-5-5600, ddr5-32gb). O botão "Registrar preço visto" já preenche.
+      placeholder: rtx-5060
+    validations:
+      required: true
+  - type: input
+    id: preco
+    attributes:
+      label: Preço (R$)
+      description: Preço à vista (PIX) se houver.
+      placeholder: "2.199,90"
+    validations:
+      required: true
+  - type: input
+    id: loja
+    attributes:
+      label: Loja
+      placeholder: Terabyte
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link do anúncio
+      placeholder: https://...
+  - type: dropdown
+    id: condicao
+    attributes:
+      label: Condição
+      options:
+        - novo
+        - usado
+        - openbox
+      default: 0
+  - type: input
+    id: obs
+    attributes:
+      label: Observação
+      description: Opcional (ex.: "com cupom", "modelo Gigabyte Windforce").

@@ -1,0 +1,63 @@
+name: Coletar preços
+
+on:
+  schedule:
+    # 08:10 e 18:10 no horário de Brasília (UTC-3)
+    - cron: '10 11 * * *'
+    - cron: '10 21 * * *'
+  workflow_dispatch:
+    inputs:
+      produtos:
+        description: 'ids separados por vírgula (vazio = todos)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: dados
+  cancel-in-progress: false
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+
+      - name: Coletar
+        env:
+          RADAR_SECRETS_JSON: ${{ toJSON(secrets) }}
+          PRODUTOS: ${{ inputs.produtos }}
+          TZ: America/Sao_Paulo
+        run: |
+          if [ -n "$PRODUTOS" ]; then node coletor/coletar.mjs --produto "$PRODUTOS"; else node coletor/coletar.mjs; fi
+
+      - name: Atualizar segredo do Mercado Livre (token rotativo)
+        if: ${{ hashFiles('.ml-refresh-token') != '' }}
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          if [ -n "$GH_TOKEN" ]; then gh secret set ML_REFRESH_TOKEN < .ml-refresh-token && echo "segredo atualizado"; else echo "::warning::Defina o segredo GH_PAT para o token do Mercado Livre se renovar sozinho."; fi
+          rm -f .ml-refresh-token
+
+      - name: Salvar dados no repositório
+        run: |
+          git config user.name "radar4gamers-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/data
+          if git diff --cached --quiet; then echo "sem mudanças"; exit 0; fi
+          git commit -m "dados: coleta $(TZ=America/Sao_Paulo date '+%d/%m/%Y %H:%M')"
+          for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && break; sleep 5; done
+
+  publicar:
+    needs: coletar
+    uses: ./.github/workflows/pages.yml

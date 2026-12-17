@@ -1,0 +1,45 @@
+/* Tokens da marca 4Gamers — Manual de Marca V3 (cores confirmadas) + escuros da UI interna */
+@font-face { font-family: 'Montserrat'; src: url('../fontes/montserrat.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Montserrat'; src: url('../fontes/montserrat-italic.woff2') format('woff2'); font-weight: 100 900; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Rubik'; src: url('../fontes/rubik.woff2') format('woff2'); font-weight: 300 900; font-style: normal; font-display: swap; }
+
+:root {
+  /* marca */
+  --4g-rosa: #FF0649;
+  --4g-roxo: #9B23FD;
+  --4g-azul-escuro: #00ACFF;
+  --4g-azul-claro: #00D7FF;
+  --4g-gradiente: linear-gradient(90deg, #FF0649 0%, #E80D72 25%, #AE1DDA 82%, #9B23FD 100%);
+
+  /* superfícies (UI escura das ferramentas internas) */
+  --fundo: #0b0e17;
+  --fundo-2: #10121e;
+  --painel: #151827;
+  --painel-2: #1a1e30;
+  --painel-3: #22273d;
+  --borda: #262b42;
+  --borda-forte: #383652;
+
+  /* texto */
+  --texto: #f4f4f8;
+  --texto-2: #bdbdd0;
+  --texto-3: #8a8aa3;
+
+  /* semântica de preço */
+  --bom: #2ee6a6;        /* abaixo da média */
+  --ruim: #FF4D6D;       /* acima da média */
+  --neutro: #00ACFF;
+  --novo: #00D7FF;
+  --usado: #c38bff;
+  --openbox: #ffb547;
+
+  --fonte-titulo: 'Montserrat', system-ui, sans-serif;
+  --fonte-texto: 'Rubik', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --raio: 14px;
+  --raio-p: 9px;
+  --sombra: 0 10px 30px -12px rgba(0, 0, 0, .6);
+  --brilho: 0 0 0 1px rgba(155, 35, 253, .35), 0 12px 40px -12px rgba(155, 35, 253, .45);
+  --t-rapida: 140ms cubic-bezier(.2, .7, .2, 1);
+  --t-media: 260ms cubic-bezier(.2, .7, .2, 1);
+}

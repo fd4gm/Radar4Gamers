@@ -1,0 +1,28 @@
+{
+  "_leia": "Copie para feeds.json e preencha. Cada feed vira uma fonte de preço. Use ${VARIAVEL} para tokens (vêm do .env ou dos Secrets do GitHub). formato: xml (Google Merchant/RSS), csv ou json.",
+  "feeds": [
+    {
+      "id": "terabyte",
+      "nome": "Terabyte",
+      "ativo": false,
+      "formato": "xml",
+      "url": "https://URL-DO-FEED-DE-AFILIADO?token=${TERABYTE_FEED_TOKEN}",
+      "uf": "SP"
+    },
+    {
+      "id": "pichau",
+      "nome": "Pichau",
+      "ativo": false,
+      "formato": "csv",
+      "url": "https://URL-DO-FEED-CSV?token=${PICHAU_FEED_TOKEN}",
+      "campos": { "titulo": "product_name", "preco": "search_price", "url": "aw_deep_link", "imagem": "merchant_image_url" }
+    },
+    {
+      "id": "gigantec",
+      "nome": "Gigantec",
+      "ativo": false,
+      "formato": "xml",
+      "url": "https://URL-DO-FEED?token=${GIGANTEC_FEED_TOKEN}"
+    }
+  ]
+}

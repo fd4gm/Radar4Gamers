@@ -1,0 +1,53 @@
+name: Monitorar nova peça
+description: Pede para o Radar começar a acompanhar o preço de uma peça.
+title: "[novo produto] "
+labels: [novo-produto]
+body:
+  - type: input
+    id: nome
+    attributes:
+      label: Nome da peça
+      description: Como deve aparecer no Radar.
+      placeholder: GeForce RTX 5050 8GB
+    validations:
+      required: true
+  - type: dropdown
+    id: categoria
+    attributes:
+      label: Categoria
+      options:
+        - placas-de-video
+        - processadores
+        - placas-mae
+        - memorias
+        - armazenamento
+        - fontes
+        - monitores
+        - refrigeracao
+    validations:
+      required: true
+  - type: input
+    id: busca
+    attributes:
+      label: Termo de busca
+      description: O que o robô digita na busca das lojas.
+      placeholder: rtx 5050
+    validations:
+      required: true
+  - type: input
+    id: incluir
+    attributes:
+      label: Palavras obrigatórias
+      description: Separadas por ponto e vírgula. O anúncio só conta se tiver TODAS. Use | para alternativas. Vazio = números do termo.
+      placeholder: "5050; 8gb|8 gb"
+  - type: input
+    id: excluir
+    attributes:
+      label: Palavras proibidas
+      description: Separadas por ponto e vírgula. Anúncio com qualquer uma é descartado.
+      placeholder: "ti; notebook"
+  - type: input
+    id: marca
+    attributes:
+      label: Marca
+      placeholder: NVIDIA

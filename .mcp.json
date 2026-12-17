@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "radar4gamers": {
+      "command": "node",
+      "args": ["mcp/servidor.mjs"]
+    }
+  }
+}

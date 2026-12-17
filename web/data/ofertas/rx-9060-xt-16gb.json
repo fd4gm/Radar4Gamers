@@ -1,0 +1,30 @@
+{
+ "produto": "rx-9060-xt-16gb",
+ "atualizadoEm": "2026-12-17T18:20:47.444Z",
+ "ofertas": [
+  {
+   "id": "kabum-779095",
+   "fonte": "kabum",
+   "titulo": "Placa de Vídeo ASRock RX 9060 XT CL 16GO AMD Radeon, 16GB, GDDR6, 128bits, OpenGL 4.6, RDNA 4 - RX9060XT CL 16GO",
+   "preco": 5099.99,
+   "precoPrazo": 5999.99,
+   "precoAntigo": null,
+   "condicao": "novo",
+   "estado": "Novo",
+   "url": "https://www.kabum.com.br/produto/779095/placa-de-video-asrock-rx-9060-xt-cl-16go-amd-radeon-16gb-gddr6-128bits-opengl-4-6-rdna-4-rx9060xt-cl-16go",
+   "imagem": "https://images.kabum.com.br/produtos/fotos/779095/placa-de-video-asrock-rx9060xt-cl-16go_1748868930_original.jpg",
+   "uf": null,
+   "cidade": null,
+   "categoriaFonte": "Hardware/Placa de vídeo (VGA)/Placa de vídeo AMD",
+   "loja": "KaBuM!",
+   "marca": "ASRock",
+   "entrega": true,
+   "freteGratis": true,
+   "avaliacao": 5,
+   "primeiroVisto": "2026-12-17",
+   "vistoEm": "2026-12-17",
+   "precoVisto": null,
+   "ativo": true
+  }
+ ]
+}

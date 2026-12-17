@@ -1,0 +1,48 @@
+{
+ "produto": "rtx-5090",
+ "atualizadoEm": "2026-12-17T18:12:33.131Z",
+ "ofertas": [
+  {
+   "id": "patoloco-placa-de-video-gigabyte-nvidia-geforce-rtx-5090-windforce-oc-32gb-gddr7-dlss-ray",
+   "fonte": "patoloco",
+   "titulo": "Placa de Vídeo Gigabyte NVIDIA GeForce RTX 5090 WINDFORCE OC, 32GB, GDDR7, DLSS, Ray Tracing, GV-N5090WF3OC-32GD",
+   "preco": 48999.99,
+   "precoPrazo": 57647.04,
+   "precoAntigo": null,
+   "condicao": "novo",
+   "estado": "Novo",
+   "url": "https://patoloco.com.br/placa-de-video-gigabyte-nvidia-geforce-rtx-5090-windforce-oc-32gb-gddr7-dlss-ray-tracing-gv-n5090wf3oc-32gd",
+   "imagem": "https://patoloco.com.br/resize/imagecache/b19e088346f38af40099a941b829ab78.jpeg",
+   "uf": "SP",
+   "cidade": null,
+   "categoriaFonte": null,
+   "loja": "Patoloco",
+   "entrega": true,
+   "primeiroVisto": "2026-12-17",
+   "vistoEm": "2026-12-17",
+   "precoVisto": null,
+   "ativo": true
+  },
+  {
+   "id": "patoloco-placa-de-video-zotac-geforce-rtx-5090-solid-oc-32gb-gddr7-512-bit-zt-b50900j-10a",
+   "fonte": "patoloco",
+   "titulo": "Placa de Video Zotac GeForce RTX 5090 Solid OC, 32GB, GDDR7, 512-bit, ZT-B50900J-10A",
+   "preco": 49367.88,
+   "precoPrazo": 58079.88,
+   "precoAntigo": 65999.84,
+   "condicao": "novo",
+   "estado": "Novo",
+   "url": "https://patoloco.com.br/placa-de-video-zotac-geforce-rtx-5090-solid-oc-32gb-gddr7-512-bit-zt-b50900j-10a",
+   "imagem": "https://patoloco.com.br/resize/imagecache/67051950aab4827fb382ca06e4dbcfe7.jpeg",
+   "uf": "SP",
+   "cidade": null,
+   "categoriaFonte": null,
+   "loja": "Patoloco",
+   "entrega": true,
+   "primeiroVisto": "2026-12-17",
+   "vistoEm": "2026-12-17",
+   "precoVisto": null,
+   "ativo": true
+  }
+ ]
+}

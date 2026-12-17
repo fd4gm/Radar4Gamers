@@ -1,0 +1,81 @@
+name: Formulários (registrar preço / novo produto)
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: dados
+  cancel-in-progress: false
+
+jobs:
+  processar:
+    # só a equipe (dono, membros e colaboradores do repositório) pode alterar os dados
+    if: >-
+      (contains(github.event.issue.labels.*.name, 'registrar-preco') || contains(github.event.issue.labels.*.name, 'novo-produto') ||
+       startsWith(github.event.issue.title, '[preço]') || startsWith(github.event.issue.title, '[novo produto]')) &&
+      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+
+      - name: Processar formulário
+        id: proc
+        env:
+          CORPO: ${{ github.event.issue.body }}
+          AUTOR: ${{ github.event.issue.user.login }}
+          TIPO: ${{ (contains(github.event.issue.labels.*.name, 'novo-produto') || startsWith(github.event.issue.title, '[novo produto]')) && 'novo-produto' || 'registrar-preco' }}
+          TZ: America/Sao_Paulo
+        run: |
+          printf '%s' "$CORPO" > /tmp/issue.md
+          set +e
+          if [ "$TIPO" = "novo-produto" ]; then
+            node coletor/adicionar-produto.mjs --issue /tmp/issue.md > /tmp/saida.txt 2>&1
+            CODIGO=$?
+            ID=$(grep -o '^ID=.*' /tmp/saida.txt | cut -d= -f2)
+            if [ $CODIGO -eq 0 ] && [ -n "$ID" ]; then node coletor/coletar.mjs --produto "$ID" >> /tmp/saida.txt 2>&1; fi
+          else
+            node coletor/registrar-preco.mjs --issue /tmp/issue.md --autor "$AUTOR" > /tmp/saida.txt 2>&1
+            CODIGO=$?
+          fi
+          echo "codigo=$CODIGO" >> "$GITHUB_OUTPUT"
+          cat /tmp/saida.txt
+
+      - name: Salvar
+        if: steps.proc.outputs.codigo == '0'
+        env:
+          TITULO: ${{ github.event.issue.title }}
+        run: |
+          git config user.name "radar4gamers-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/data
+          git diff --cached --quiet && exit 0
+          git commit -m "dados: ${TITULO}"
+          for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && break; sleep 5; done
+
+      - name: Responder na issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUM: ${{ github.event.issue.number }}
+          OK: ${{ steps.proc.outputs.codigo == '0' }}
+        run: |
+          { if [ "$OK" = "true" ]; then echo "✅ Feito! Em 1–2 minutos aparece no Radar."; else echo "⚠️ Não consegui processar:"; fi
+            echo; echo '```'; tail -n 30 /tmp/saida.txt 2>/dev/null; echo '```'; } > /tmp/resp.md
+          gh issue comment "$NUM" --repo "$GITHUB_REPOSITORY" --body-file /tmp/resp.md
+          if [ "$OK" = "true" ]; then gh issue close "$NUM" --repo "$GITHUB_REPOSITORY"; fi
+
+  publicar:
+    needs: processar
+    uses: ./.github/workflows/pages.yml

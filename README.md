@@ -1,0 +1,206 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="web/icones/logo-horizontal-fundo-escuro.svg">
+    <img src="web/icones/logo-horizontal-fundo-claro.svg" alt="Radar4Gamers" width="320">
+  </picture>
+</p>
+
+<p align="center"><b>Radar de preços de hardware da 4Gamers.</b><br>
+Junta, num lugar só, os preços de peças novas e usadas de várias lojas, guarda o histórico de cada dia
+e mostra onde está mais barato e se o preço de hoje está bom.</p>
+
+<p align="center">
+  <a href="https://fd4gm.github.io/Radar4Gamers/"><b>Abrir o Radar →</b></a>
+</p>
+
+---
+
+## O que ele faz
+
+- **Busca única**: digite `rtx 5060`, `b550`, `ddr5 32gb`… e veja todas as lojas juntas.
+- **Mais barato primeiro**: cada peça mostra o menor preço do momento, a loja e a condição (novo, usado, open box).
+- **Histórico diário**: todo dia o robô salva o mínimo, a mediana, a média e o máximo de cada peça. Ao abrir uma
+  peça você vê o gráfico (7, 30, 90 dias ou tudo), separado por novo e usado, e a tabela por loja.
+- **"Está barato?"**: um selo compara o menor preço de hoje com a média dos menores preços dos últimos 30 dias.
+  A aba **Achados** lista anúncios pelo menos 15% abaixo da mediana do dia.
+- **Filtros e ordenação**: categoria, novo/usado, loja, estado (UF), faixa de preço, "só abaixo do normal"; ordenar por
+  menor/maior preço, maior queda, maior economia, mais ofertas, nome.
+- **Favoritos e alerta de preço**: marque ♡ e defina um preço-alvo. Ao abrir o Radar, ele avisa (com som e notificação)
+  quando o preço chegar lá.
+- **Buscar nas outras lojas**: botões que abrem a busca pronta na KaBuM, Terabyte, Pichau, Gigantec, Patoloco,
+  Mercado Livre, OLX, Amazon e Google Shopping.
+- **Registrar preço visto**: viu um preço bom numa loja que o robô não coleta? Registre em 10 segundos e ele entra no
+  histórico do dia.
+- **App instalável (PWA)**: funciona no celular e no PC como app, abre offline com os últimos dados.
+- **Sons de interface** da biblioteca 4Gamers, com variações sorteadas a cada toque (botão 🔊 liga/desliga).
+
+## De onde vêm os preços
+
+| Loja | Como entra | Situação |
+|---|---|---|
+| **KaBuM!** (inclui vendedores do marketplace) | Coleta automática da página pública de busca | ✅ funcionando |
+| **Patoloco** | Coleta automática da página pública de busca | ✅ funcionando |
+| **Mercado Livre** | API oficial, com app próprio (ver abaixo) | ⏸ aguardando chaves da API |
+| **OLX** | Página pública de busca | ⚠️ passou a bloquear robôs (Cloudflare) após poucas consultas; o coletor tenta e, se bloquear, segue sem ela |
+| **Terabyte, Pichau, Gigantec** | Feed de afiliado/da loja (`feeds.json`) ou "Registrar preço visto" | 🔒 bloqueiam robôs (Cloudflare). Só entram por feed autorizado ou registro manual |
+| Qualquer loja com feed XML/CSV/JSON | `feeds.json` | pronto para usar |
+
+> O Radar **não contorna** bloqueios anti-robô (Cloudflare, verificação de conta, CAPTCHA). Quando uma loja bloqueia,
+> o caminho é a via oficial: API, feed de afiliado ou feed pedido à loja.
+
+Curiosidade: muitas lojas (inclusive Terabyte e Gigantec) vendem também pelo marketplace da KaBuM, então parte dos preços delas já aparece no Radar.
+
+---
+
+## Tutorial
+
+### 1. Usar o site
+
+1. Abra **https://fd4gm.github.io/Radar4Gamers/** (no celular, use *Adicionar à tela inicial*; no PC, o botão **Instalar** na barra do Chrome/Edge).
+2. Escolha a categoria na lateral ou digite na busca (atalho: tecla **/**).
+3. Clique na peça para abrir o painel: preço mínimo, médias, gráfico do histórico, preço por loja e todos os anúncios.
+4. Clique numa oferta para ir direto ao anúncio na loja.
+5. ♡ para favoritar; no painel, preencha **Avisar quando chegar a** para criar um alerta.
+
+### 2. Registrar um preço visto (Terabyte, Pichau, Gigantec, loja física…)
+
+1. No painel da peça, clique em **Registrar preço visto**. Abre um formulário no GitHub já com a peça preenchida.
+2. Informe preço, loja e link e envie.
+3. Um robô confere, grava no histórico do dia e fecha a issue com ✅. Em 1 a 2 minutos o preço aparece no site.
+
+Só quem é dono ou colaborador do repositório consegue registrar (para ninguém de fora bagunçar os dados).
+
+### 3. Monitorar uma peça nova
+
+- **Pelo site**: busque a peça. Se ela não existir, aparece o botão **Monitorar "…"**, que abre o formulário.
+- **Pelo GitHub**: *Issues → New issue → Monitorar nova peça*.
+- **No PC**: `npm run adicionar -- --nome "GeForce RTX 5050 8GB" --categoria placas-de-video --busca "rtx 5050" --incluir "5050" --excluir "ti"`
+- **Na mão**: edite `web/data/catalogo.json`. Cada produto tem:
+
+```jsonc
+{
+  "id": "rtx-5060",                 // único, vai no link
+  "nome": "GeForce RTX 5060 8GB",
+  "categoria": "placas-de-video",
+  "busca": "rtx 5060",              // o que o robô digita nas lojas
+  "incluir": ["5060"],              // o anúncio precisa ter TODAS (use | para alternativas: "16gb|16 gb")
+  "excluir": ["ti"],                // descarta se tiver QUALQUER uma
+  "precoMin": 750                   // opcional: abaixo disso é golpe/acessório
+}
+```
+
+O robô também descarta sozinho: PC completo, notebook, "com defeito", "caixa vazia", "troco", kits e preços fora da curva
+(menos de 35% ou mais de 250% da mediana do dia).
+
+### 4. Coleta automática (GitHub Actions)
+
+A coleta roda sozinha às **08h10 e 18h10** (horário de Brasília) pelo workflow **Coletar preços**, salva os dados no
+repositório e publica o site. Para rodar na hora: aba **Actions → Coletar preços → Run workflow** (dá para informar só alguns ids).
+
+### 5. Rodar no PC
+
+Precisa de [Node.js 20+](https://nodejs.org) e Git.
+
+```powershell
+git clone https://github.com/fd4gm/Radar4Gamers.git
+cd Radar4Gamers
+npm install
+npm run coletar          # coleta tudo (≈4 min)
+npm run servir           # abre o site em http://127.0.0.1:5173
+```
+
+Outros comandos:
+
+| Comando | O que faz |
+|---|---|
+| `npm run coletar -- --produto rtx-5060,b550` | coleta só essas peças |
+| `npm run coletar -- --categoria memorias` | coleta uma categoria |
+| `npm run coletar -- --fonte kabum` | coleta só de uma loja |
+| `npm run coletar:teste` | testa 3 peças sem salvar nada |
+| `node coletor/coletar.mjs --reindexar` | recalcula o resumo a partir dos arquivos |
+| `npm test` | testes automáticos |
+
+Para agendar a coleta no Windows (ex.: PC da loja, se o GitHub for bloqueado por alguma loja):
+`.\scripts\agendar-windows.ps1` (roda 08h30 e 18h30, faz commit e push).
+
+### 6. Ligar o Mercado Livre (API oficial)
+
+1. Entre em <https://developers.mercadolivre.com.br/devcenter> com a conta da loja e crie um aplicativo.
+   Em *URI de redirect*, use `https://fd4gm.github.io/Radar4Gamers/`.
+2. Copie `.env.exemplo` para `.env` e preencha `ML_CLIENT_ID`, `ML_CLIENT_SECRET` e `ML_REDIRECT_URI`.
+3. Rode `npm run ml:autorizar`, abra o link, autorize e cole o código. O `ML_REFRESH_TOKEN` é gravado no `.env`.
+4. No GitHub: *Settings → Secrets and variables → Actions* e crie `ML_CLIENT_ID`, `ML_CLIENT_SECRET` e `ML_REFRESH_TOKEN`.
+5. O Mercado Livre troca o refresh token a cada uso. Para o robô atualizar o segredo sozinho, crie também `GH_PAT`:
+   um *fine-grained token* só deste repositório, com permissão **Secrets: read and write**.
+
+Se a busca de itens estiver fechada para o app, o coletor usa a busca de catálogo (`/products/search`) automaticamente.
+
+### 7. Feeds de lojas (Terabyte, Pichau, Gigantec ou qualquer outra)
+
+Programas de afiliados (Awin, Lomadee, Rakuten, programa próprio da loja) e as próprias lojas costumam fornecer um
+**feed de produtos** (XML no padrão Google Merchant, CSV ou JSON) com nome, preço, link e imagem.
+
+1. Copie `feeds.exemplo.json` para `feeds.json` e preencha `id`, `nome`, `formato` e `url`.
+2. Coloque tokens como `${TERABYTE_FEED_TOKEN}` na URL e crie o segredo com o mesmo nome no GitHub (ou no `.env`).
+3. Pronto: o feed é baixado uma vez por coleta e cada item é filtrado pelas regras de cada peça do catálogo.
+
+### 8. Servidor MCP (Claude)
+
+O projeto traz um servidor MCP para o Claude consultar o Radar. No Claude Code dentro desta pasta ele já é carregado
+pelo `.mcp.json`. Ferramentas: `buscar_precos`, `historico_produto`, `ofertas_produto`, `achados`,
+`listar_categorias_e_produtos`, `registrar_preco`, `coletar_agora`.
+
+Para o Claude Desktop, adicione em `claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "radar4gamers": {
+      "command": "node",
+      "args": ["C:/caminho/para/Radar4Gamers/mcp/servidor.mjs"],
+      "env": { "RADAR_DADOS_URL": "https://fd4gm.github.io/Radar4Gamers/data/" }
+    }
+  }
+}
+```
+
+Com `RADAR_DADOS_URL`, ele lê os dados do site publicado (não precisa do repositório atualizado).
+
+### 9. Publicar no GitHub Pages (uma vez só)
+
+1. No repositório: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+2. Pronto. Todo push em `web/` e toda coleta publicam o site sozinhos (workflow **Publicar site**).
+
+---
+
+## Estrutura
+
+```
+web/                    site estático (vai para o GitHub Pages)
+  index.html, sw.js, manifest.webmanifest
+  css/ js/ fontes/ icones/ sfx/
+  data/catalogo.json    peças monitoradas (edite aqui)
+  data/indice.json      resumo gerado (preço atual, médias, série de 30 dias)
+  data/historico/*.json histórico diário por peça
+  data/ofertas/*.json   anúncios atuais por peça
+  data/todas-ofertas.json
+coletor/                robô de coleta (Node, sem dependências)
+  fontes/               uma loja por arquivo + feeds
+mcp/servidor.mjs        servidor MCP
+.github/workflows/      coleta agendada, deploy, testes, formulários
+ESTADO.md               estado do projeto (leia primeiro ao continuar o desenvolvimento)
+```
+
+## Para tudo funcionar bem
+
+- **Quanto mais dias, melhor a média.** Médias e selos de "abaixo do normal" ficam confiáveis depois de uma ou duas semanas de coleta.
+- **Ajuste o catálogo.** Se uma peça pegar anúncio errado, acrescente palavras em `excluir`; se faltar anúncio, afrouxe `incluir`.
+- **Chaves do Mercado Livre e feeds de afiliado** são o que mais aumenta a cobertura de lojas.
+- **Repositório público = dados públicos.** O site tem `noindex`, mas qualquer um com o link vê. Os dados são preços públicos das lojas.
+  Se quiser privado, o GitHub Pages em repositório privado exige plano pago (Pro/Team).
+- O repositório cresce alguns MB por mês com o histórico. Sem problema por anos; se um dia pesar, dá para compactar os históricos antigos.
+
+## Identidade visual
+
+Cores, gradiente e tipografia do **Manual de Marca 4Gamers V3** (rosa `#FF0649` → roxo `#9B23FD`, azuis `#00ACFF`/`#00D7FF`,
+Montserrat e Rubik, ambas OFL). Logos e ícones do kit **Radar4Gamers-kit-web-pwa**. Sons da Biblioteca 4Gamers (UI/UX).

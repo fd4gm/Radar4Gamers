@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "Radar4Gamers — Radar de preços de hardware",
+  "short_name": "Radar4Gamers",
+  "description": "Preços de peças novas e usadas em várias lojas, com histórico diário e média.",
+  "lang": "pt-BR",
+  "start_url": "./#/produtos",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "orientation": "any",
+  "background_color": "#0b0e17",
+  "theme_color": "#0b0e17",
+  "categories": ["shopping", "utilities", "business"],
+  "icons": [
+    { "src": "icones/icone-pwa-padrao-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icones/icone-pwa-padrao-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icones/icone-pwa-maskable-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icones/icone-pwa-maskable-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Achados (abaixo da média)", "url": "./#/oportunidades", "icons": [{ "src": "icones/icone-pwa-padrao-192x192.png", "sizes": "192x192" }] },
+    { "name": "Placas de vídeo", "url": "./#/produtos?cat=placas-de-video", "icons": [{ "src": "icones/icone-pwa-padrao-192x192.png", "sizes": "192x192" }] },
+    { "name": "Favoritos", "url": "./#/favoritos", "icons": [{ "src": "icones/icone-pwa-padrao-192x192.png", "sizes": "192x192" }] }
+  ]
+}

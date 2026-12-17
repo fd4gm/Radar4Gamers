@@ -1,0 +1,25 @@
+{
+  "name": "radar4gamers",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Radar de preços de hardware (OLX + Mercado Livre) com histórico diário — 4Gamers",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "coletar": "node coletor/coletar.mjs",
+    "coletar:teste": "node coletor/coletar.mjs --limite 3 --sem-salvar",
+    "coletar:produto": "node coletor/coletar.mjs --produto",
+    "ml:autorizar": "node coletor/ml-autorizar.mjs",
+    "adicionar": "node coletor/adicionar-produto.mjs",
+    "servir": "node scripts/servir.mjs",
+    "mcp": "node mcp/servidor.mjs",
+    "test": "node --test coletor/testes/*.test.mjs",
+    "testar": "node --test coletor/testes/*.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^3.24.0"
+  }
+}
