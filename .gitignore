@@ -9,3 +9,7 @@ coleta.log
 scripts/coleta-local.ps1
 # documentos internos (repo público)
 Briefing*.md
+
+# Fluxos exportados do n8n (têm domínio da Shopify e IDs de planilha)
+PCU*.json
+*n8n*.json
