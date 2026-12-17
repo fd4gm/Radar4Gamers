@@ -47,7 +47,7 @@ async function coletarProduto(produto, categoria, status) {
 
   const porFonte = await Promise.all(ativas.map(async (f) => {
     try {
-      const brutos = await f.pesquisar(termo(f));
+      const brutos = await f.pesquisar(termo(f), { gecko: Boolean(opt('gecko')) });
       const ok = brutos.filter((o) => ofertaCasa(o, produto, categoria));
       status[f.id].estado = 'ok';
       status[f.id].consultas++;
@@ -55,7 +55,7 @@ async function coletarProduto(produto, categoria, status) {
       return { fonte: f.id, ok: true, ofertas: ok, brutos: brutos.length };
     } catch (e) {
       if (e instanceof Bloqueado) {
-        const desligado = /sem chaves|sem token/.test(e.message);
+        const desligado = /sem chaves|sem token|GeckoAPI desligada/.test(e.message);
         status[f.id].estado = desligado ? 'desligado' : 'bloqueado';
         status[f.id].detalhe = desligado ? `${f.nome}: ${e.detalhe}` : e.message;
       } else {

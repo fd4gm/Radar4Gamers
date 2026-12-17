@@ -1,5 +1,5 @@
-// OLX: lê a página pública de busca. Os anúncios vêm como JSON dentro do HTML (payload do Next.js).
-import { buscar, Bloqueado } from '../lib/http.mjs';
+// OLX: consultas somente pela GeckoAPI. Parsers antigos mantidos para fixtures históricas.
+import { pesquisar as pesquisarGecko } from './gecko-olx.mjs';
 import { lerPreco } from '../lib/texto.mjs';
 
 export const id = 'olx';
@@ -88,20 +88,7 @@ export function normalizarAnuncio(a) {
   };
 }
 
-/** Busca ofertas de um termo. Lança Bloqueado se a OLX recusar. */
-export async function pesquisar(termo, { paginas = 1 } = {}) {
-  const resultado = [];
-  for (let p = 1; p <= paginas; p++) {
-    const resp = await buscar(urlBusca(termo, { pagina: p }), { headers: { Accept: 'text/html' } });
-    if ([401, 403, 429].includes(resp.status)) throw new Bloqueado(nome, `HTTP ${resp.status}`);
-    if (!resp.ok) throw new Error(`OLX HTTP ${resp.status}`);
-    const html = await resp.text();
-    if (/challenge-platform|cf-chl|Just a moment/i.test(html) && !html.includes('subject')) {
-      throw new Bloqueado(nome, 'página de verificação');
-    }
-    const brutos = extrairAnuncios(html);
-    resultado.push(...brutos.map(normalizarAnuncio).filter(Boolean));
-    if (brutos.length < 40) break; // última página
-  }
-  return resultado;
+/** Busca via GeckoAPI com ativação explícita. Não acessa a OLX diretamente. */
+export async function pesquisar(termo, opcoes = {}) {
+  return pesquisarGecko(termo, opcoes);
 }

@@ -1,7 +1,7 @@
 // Registro das fontes de preço. Para adicionar uma loja com página pública acessível:
 // crie fontes/<loja>.mjs exportando { id, nome, pesquisar(termo) } e inclua em FONTES_FIXAS.
 // Lojas que bloqueiam robôs entram por API oficial (Mercado Livre, AliExpress, Shopee), feed (feeds.json)
-// ou pelo registro manual de preço. Nunca por proxy, "unlocker" ou resolvedor de captcha.
+// ou pelo registro manual de preço. OLX usa GeckoAPI com ativação explícita e orçamento limitado.
 import * as olx from './olx.mjs';
 import * as mercadolivre from './mercadolivre.mjs';
 import * as kabum from './kabum.mjs';

@@ -268,6 +268,7 @@
    "categoria": "placas-de-video",
    "marca": "NVIDIA",
    "busca": "rtx 4060",
+   "buscaFonte": { "olx": "placa de video 4060" },
    "incluir": [
     "4060"
    ],

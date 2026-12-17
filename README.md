@@ -41,7 +41,7 @@ e mostra onde está mais barato e se o preço de hoje está bom.</p>
 | **KaBuM!** (inclui vendedores do marketplace) | Coleta automática da página pública de busca | ✅ funcionando |
 | **Patoloco** | Coleta automática da página pública de busca | ✅ funcionando |
 | **Mercado Livre** | API oficial, com app próprio (ver abaixo) | ⏸ aguardando chaves da API |
-| **OLX** | Página pública de busca | ⚠️ passou a bloquear robôs (Cloudflare) após poucas consultas; o coletor tenta e, se bloquear, segue sem ela |
+| **OLX** | GeckoAPI (serviço terceiro) | Manual com `--gecko`, chave local e limite padrão de 1 chamada; sem acesso direto à OLX |
 | **Terabyte, Pichau, Gigantec** | Feed de afiliado/da loja (`feeds.json`) ou "Registrar preço visto" | 🔒 bloqueiam robôs (Cloudflare). Só entram por feed autorizado ou registro manual |
 | **AliExpress** | API oficial de afiliados (AliExpress Portals) | ⏸ aguardando chaves (ver §6.1) |
 | **Shopee** | Open API do Programa de Afiliados Shopee | ⏸ aguardando chaves (ver §6.1) |
@@ -49,10 +49,29 @@ e mostra onde está mais barato e se o preço de hoje está bom.</p>
 | **Shein** | Não tem API de produtos; só feed de rede de afiliados, se houver | 🔗 link de busca |
 | Qualquer loja com feed XML/CSV/JSON | `feeds.json` | pronto para usar |
 
-> O Radar **não contorna** bloqueios anti-robô (Cloudflare, verificação de conta, CAPTCHA). Quando uma loja bloqueia,
-> o caminho é a via oficial: API, feed de afiliado ou feed pedido à loja. Serviços de "web unlocker", proxies
-> residenciais, navegadores "indetectáveis" e resolvedores de captcha existem justamente para driblar essas proteções.
-> Isso fere os termos das lojas, pode banir o IP/CNPJ da loja e quebra a cada mudança do Cloudflare, então ficam de fora.
+> A coleta OLX chama somente a GeckoAPI, que é um serviço terceiro, não a API oficial da OLX.
+> Não há navegador local nem acesso direto à OLX como alternativa. As outras fontes permanecem inalteradas.
+
+### Teste OLX com GeckoAPI
+
+1. Preencha `GECKO_API_KEY` no arquivo local `.env` (ignorado pelo Git). Nunca coloque a chave em `web/`.
+2. Mantenha `GECKO_MAX_CHAMADAS=1` durante o teste.
+3. Execute no PowerShell:
+
+```powershell
+node coletor/coletar.mjs --fonte olx --produto rtx-4060 --limite 1 --gecko --sem-salvar
+```
+
+A consulta é estadual (SP por padrão, configurável por `GECKO_OLX_UF`), página 1, sem cidade/região.
+`--sem-salvar` evita alterar preços/histórico, **mas a chamada real consome créditos**.
+Segundo a [documentação GeckoAPI](https://geckoapi.com.br/docs/), OLX PLP custa 1 crédito por consulta.
+Sem `--gecko`, a OLX fica desligada, mesmo com chave configurada. O cron existente não usa essa opção.
+O limite é por processo, não um saldo mensal; cada nova execução pode consumir novamente.
+Não há repetição automática: erro, timeout, resposta inválida ou limite atingido interrompem a fonte na rodada,
+preservando ofertas anteriores pelas regras existentes. Para salvar um teste validado, retire `--sem-salvar`;
+isso faz **outra consulta**, com novo consumo. Validado em 17/12/2026: busca estadual SP por
+`placa de video 4060` retornou 36 anúncios, dos quais 10 passaram pelos filtros e foram salvos no Radar.
+As buscas nacionais anteriores retornaram HTTP 502; não há fallback para acesso direto à OLX.
 
 Curiosidade: muitas lojas (inclusive Terabyte e Gigantec) vendem também pelo marketplace da KaBuM, então parte dos preços delas já aparece no Radar.
 

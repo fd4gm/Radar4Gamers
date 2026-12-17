@@ -1,5 +1,6 @@
 node_modules/
 .env
+GeckoApi.txt
 .ml-refresh-token
 feeds.local.json
 *.log

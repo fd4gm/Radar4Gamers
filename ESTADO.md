@@ -37,6 +37,11 @@ Dados coletados por robô (GitHub Actions 08h10/18h10 BRT, ou PC da loja) e salv
 
 ## Decisões
 
+- **GeckoAPI (17/12/2026, substitui a coleta OLX direta abaixo)**: `olx.pesquisar` agora usa somente
+  `coletor/fontes/gecko-olx.mjs`. Ativação explícita por `--gecko`, `GECKO_API_KEY` no `.env` ignorado,
+  `GECKO_MAX_CHAMADAS=1` por processo por padrão. Uma página por busca estadual (`GECKO_OLX_UF=SP`
+  por padrão), sem cidade/região, sem retry/fallback direto.
+  Cron permanece sem ativação. Parsers HTML antigos só foram preservados para fixtures históricas.
 - **Nunca contornar anti-robô.** Lojas que bloqueiam entram por API oficial, feed autorizado ou registro manual.
 - **OLX**: HTML público traz JSON dos anúncios (`subject`, `priceValue`, `url`, `locationDetails.uf`, condição em `properties`).
   Funcionou nas primeiras consultas e depois passou a responder 403 com desafio Cloudflare (17/12/2026, deste PC).
@@ -69,6 +74,9 @@ Dados coletados por robô (GitHub Actions 08h10/18h10 BRT, ou PC da loja) e salv
 
 ## Feito
 
+- [x] Integração OLX/GeckoAPI e proteções de consumo; 20 testes passando (5 novos, sem rede/créditos).
+- [x] Coleta real GeckoAPI estadual SP validada: 36 anúncios retornados, 10 ofertas RTX 4060 aceitas
+  e salvas com histórico/índice. Menor preço OLX: R$ 2.400 usada. Busca `placa de video 4060`.
 - [x] Coletor: KaBuM, Patoloco, OLX (bloqueada no momento), Mercado Livre (aguardando chaves), feeds genéricos, registro manual
 - [x] Catálogo com 72 peças em 8 categorias; primeira coleta 17/12/2026 (~1.400 ofertas)
 - [x] Site PWA: busca, categorias, filtros (condição, loja, UF, faixa de preço, abaixo do normal), 6 ordenações,
@@ -79,6 +87,10 @@ Dados coletados por robô (GitHub Actions 08h10/18h10 BRT, ou PC da loja) e salv
 
 ## Falta / próximos passos
 
+- [ ] **GeckoAPI**: usuário avaliar as 10 ofertas salvas antes de contratar plano ou ampliar coletas.
+  Chave somente local no `.env`; `GeckoApi.txt` ignorado. Cron continua sem `--gecko`.
+  Renovar manualmente: `node coletor/coletar.mjs --fonte olx --produto rtx-4060 --limite 1 --gecko`.
+  Cada execução pode gastar 1 crédito. Testes nacionais falharam com 502; estadual SP funcionou.
 - [ ] **Usuário**: ativar Pages (Settings → Pages → Source: GitHub Actions) se o deploy falhar
 - [ ] **Usuário**: criar app do Mercado Livre e cadastrar segredos (README §6)
 - [ ] **Usuário**: criar contas de afiliado AliExpress e Shopee e cadastrar as chaves (README §6.1); na 1ª coleta, conferir se a assinatura bate
