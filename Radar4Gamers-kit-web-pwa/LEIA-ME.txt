@@ -1,0 +1,15 @@
+RADAR4GAMERS — KIT WEB E PWA
+
+LOGO HORIZONTAL: logo-horizontal-fundo-claro.svg ou logo-horizontal-fundo-escuro.svg, de acordo com o tema. As versões PNG são alternativas para programas que não aceitam SVG. Use icone-radar-vetorial.svg para o símbolo isolado, com fundo externo transparente.
+
+PWA: icone-pwa-padrao-192x192.png e icone-pwa-padrao-512x512.png para instalação; icone-pwa-maskable-192x192.png e icone-pwa-maskable-512x512.png para recortes adaptativos. A arte maskable tem fundo opaco até as bordas e todo o radar está dentro do círculo central de raio 40% da largura. O iOS usa icone-apple-touch-180x180.png. O PNG de 1024 é a versão de alta resolução transparente. A imagem de compartilhamento é opcional.
+
+EXEMPLO DE INTEGRAÇÃO: coloque as artes em /public/icones/ (ou ajuste os caminhos). Use o manifest de exemplo como referência, mesclando com seu manifest existente. Se o site usa subdiretório, revise id, scope e start_url. No <head>:
+<link rel="icon" href="/icones/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="/icones/favicon.ico">
+<link rel="apple-touch-icon" href="/icones/icone-apple-touch-180x180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#151622">
+<meta property="og:image" content="https://SEU-DOMINIO/icones/imagem-compartilhamento-1200x630.png">
+
+O kit fornece artes e um exemplo de manifest; não configura o PWA, HTTPS, service worker ou instalação no site. A disponibilidade de instalação deve ser validada no navegador e no dispositivo. A cor escura do manifest é uma sugestão e pode ser alterada para combinar com o tema do site.

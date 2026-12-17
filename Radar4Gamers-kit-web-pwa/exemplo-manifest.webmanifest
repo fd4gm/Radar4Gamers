@@ -1,0 +1,36 @@
+{
+  "id": "/",
+  "name": "Radar4Gamers",
+  "short_name": "Radar4Gamers",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#151622",
+  "theme_color": "#151622",
+  "icons": [
+    {
+      "src": "/icones/icone-pwa-padrao-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icones/icone-pwa-padrao-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icones/icone-pwa-maskable-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icones/icone-pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
