@@ -26,9 +26,15 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - id: cfg
+        uses: actions/configure-pages@v5
+        continue-on-error: true
+      - if: steps.cfg.outcome != 'success'
+        run: echo "::warning::GitHub Pages não está em 'GitHub Actions' (Settings → Pages → Source). O site segue publicado pelo modo branch em /web/."
+      - if: steps.cfg.outcome == 'success'
+        uses: actions/upload-pages-artifact@v3
         with:
           path: web
       - id: deploy
+        if: steps.cfg.outcome == 'success'
         uses: actions/deploy-pages@v4
