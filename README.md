@@ -43,10 +43,16 @@ e mostra onde está mais barato e se o preço de hoje está bom.</p>
 | **Mercado Livre** | API oficial, com app próprio (ver abaixo) | ⏸ aguardando chaves da API |
 | **OLX** | Página pública de busca | ⚠️ passou a bloquear robôs (Cloudflare) após poucas consultas; o coletor tenta e, se bloquear, segue sem ela |
 | **Terabyte, Pichau, Gigantec** | Feed de afiliado/da loja (`feeds.json`) ou "Registrar preço visto" | 🔒 bloqueiam robôs (Cloudflare). Só entram por feed autorizado ou registro manual |
+| **AliExpress** | API oficial de afiliados (AliExpress Portals) | ⏸ aguardando chaves (ver §6.1) |
+| **Shopee** | Open API do Programa de Afiliados Shopee | ⏸ aguardando chaves (ver §6.1) |
+| **Amazon** | Creators API (sucessora da PA-API 5, desligada em 2026) ou feed | 🔗 link de busca; a API só libera para afiliado com vendas |
+| **Shein** | Não tem API de produtos; só feed de rede de afiliados, se houver | 🔗 link de busca |
 | Qualquer loja com feed XML/CSV/JSON | `feeds.json` | pronto para usar |
 
 > O Radar **não contorna** bloqueios anti-robô (Cloudflare, verificação de conta, CAPTCHA). Quando uma loja bloqueia,
-> o caminho é a via oficial: API, feed de afiliado ou feed pedido à loja.
+> o caminho é a via oficial: API, feed de afiliado ou feed pedido à loja. Serviços de "web unlocker", proxies
+> residenciais, navegadores "indetectáveis" e resolvedores de captcha existem justamente para driblar essas proteções.
+> Isso fere os termos das lojas, pode banir o IP/CNPJ da loja e quebra a cada mudança do Cloudflare, então ficam de fora.
 
 Curiosidade: muitas lojas (inclusive Terabyte e Gigantec) vendem também pelo marketplace da KaBuM, então parte dos preços delas já aparece no Radar.
 
@@ -134,6 +140,32 @@ Para agendar a coleta no Windows (ex.: PC da loja, se o GitHub for bloqueado por
    um *fine-grained token* só deste repositório, com permissão **Secrets: read and write**.
 
 Se a busca de itens estiver fechada para o app, o coletor usa a busca de catálogo (`/products/search`) automaticamente.
+
+### 6.1 Ligar AliExpress e Shopee (APIs oficiais de afiliado)
+
+As duas fontes já estão prontas no coletor (`coletor/fontes/aliexpress.mjs` e `shopee.mjs`). Ficam **desligadas** até
+existirem as chaves. Bônus: os links das ofertas viram links de afiliado da 4Gamers.
+
+**AliExpress**
+1. Crie a conta de afiliado em <https://portals.aliexpress.com>.
+2. Em <https://openservice.aliexpress.com>, cadastre-se como desenvolvedor e crie um app do tipo **Affiliate API**.
+   A aprovação leva alguns dias.
+3. Copie o **App Key** e o **App Secret** para `ALI_APP_KEY` e `ALI_APP_SECRET` (no `.env` e nos segredos do GitHub).
+   Opcional: o *tracking id* do Portals em `ALI_TRACKING_ID`.
+
+**Shopee**
+1. Entre no Programa de Afiliados em <https://affiliate.shopee.com.br> e aguarde a aprovação.
+2. No painel de afiliado, abra **Open API** e gere o **AppID** e o **Secret**.
+3. Coloque em `SHOPEE_APP_ID` e `SHOPEE_APP_SECRET` (no `.env` e nos segredos do GitHub).
+
+Teste no PC com `node coletor/coletar.mjs --fonte aliexpress,shopee --produto rtx-4060`. A lateral do site passa
+de "desligado" para a contagem de anúncios. Como o AliExpress tem muitas peças falsificadas ou recondicionadas
+vendidas como novas, o filtro de "fora da curva" descarta preços absurdos. Mesmo assim, confira o vendedor antes de comprar.
+
+**Amazon:** a PA-API 5 foi desligada em 2026 e a sucessora, a *Creators API*, só libera para conta de Associados
+com vendas qualificadas. Quando a 4Gamers tiver acesso, dá para criar `coletor/fontes/amazon.mjs` no mesmo molde.
+Até lá ela fica como link de busca.
+**Shein:** não oferece API de produtos. Se a rede de afiliados dela fornecer feed, use o §7.
 
 ### 7. Feeds de lojas (Terabyte, Pichau, Gigantec ou qualquer outra)
 

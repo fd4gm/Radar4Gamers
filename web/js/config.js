@@ -15,6 +15,9 @@ export const LOJAS = {
   terabyte: { nome: 'Terabyte', cor: '#1e88ff', busca: (q) => `https://www.terabyteshop.com.br/busca?str=${encodeURIComponent(q)}` },
   pichau: { nome: 'Pichau', cor: '#e3262f', busca: (q) => `https://www.pichau.com.br/search?q=${encodeURIComponent(q)}` },
   gigantec: { nome: 'Gigantec', cor: '#00b36b', busca: (q) => `https://www.gigantec.com.br/catalogsearch/result/?q=${encodeURIComponent(q)}` },
+  aliexpress: { nome: 'AliExpress', cor: '#ff4747', coleta: true, busca: (q) => `https://pt.aliexpress.com/w/wholesale-${encodeURIComponent(q.trim().replace(/\s+/g, '-'))}.html` },
+  shopee: { nome: 'Shopee', cor: '#ee4d2d', coleta: true, busca: (q) => `https://shopee.com.br/search?keyword=${encodeURIComponent(q)}` },
+  shein: { nome: 'Shein', cor: '#c9c9d6', busca: (q) => `https://br.shein.com/pdsearch/${encodeURIComponent(q)}/` },
   amazon: { nome: 'Amazon', cor: '#ff9900', busca: (q) => `https://www.amazon.com.br/s?k=${encodeURIComponent(q)}` },
   google: { nome: 'Google Shopping', cor: '#4285f4', busca: (q) => `https://www.google.com/search?tbm=shop&q=${encodeURIComponent(q)}` },
   manual: { nome: 'Registro manual', cor: '#bdbdd0' },
@@ -25,7 +28,7 @@ export function infoLoja(id) {
 }
 
 /** Ordem dos botões "buscar nas lojas". */
-export const LOJAS_BUSCA = ['kabum', 'terabyte', 'pichau', 'gigantec', 'patoloco', 'mercadolivre', 'olx', 'amazon', 'google'];
+export const LOJAS_BUSCA = ['kabum', 'terabyte', 'pichau', 'gigantec', 'patoloco', 'mercadolivre', 'olx', 'amazon', 'aliexpress', 'shopee', 'shein', 'google'];
 
 /** Ícones (traço) por categoria. */
 const tr = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;

@@ -24,7 +24,7 @@ Dados coletados por robô (GitHub Actions 08h10/18h10 BRT, ou PC da loja) e salv
 | `web/data/ofertas/<id>.json` | Anúncios atuais por produto (com `primeiroVisto`, `vistoEm`, `precoVisto`). |
 | `web/data/todas-ofertas.json` | Todas as ofertas compactas (até 60 por produto) para a aba "Todas as ofertas". |
 | `coletor/coletar.mjs` | Ponto de entrada (`--produto`, `--categoria`, `--fonte`, `--limite`, `--sem-salvar`, `--reindexar`). |
-| `coletor/fontes/` | `olx`, `kabum`, `patoloco`, `mercadolivre` (API oficial), `feeds` (XML/CSV/JSON via `feeds.json`). |
+| `coletor/fontes/` | `olx`, `kabum`, `patoloco`, `mercadolivre`, `aliexpress`, `shopee` (APIs oficiais), `feeds` (XML/CSV/JSON via `feeds.json`). |
 | `coletor/lib/` | texto/filtro, estatísticas, índice, http, env, issue. |
 | `coletor/registrar-preco.mjs`, `adicionar-produto.mjs` | Usados pelos formulários (issues) e pela linha de comando. |
 | `coletor/testes/` | `npm test` (node:test). |
@@ -48,6 +48,14 @@ Dados coletados por robô (GitHub Actions 08h10/18h10 BRT, ou PC da loja) e salv
   categoria da KaBuM (`categoriasFonte.kabum`) porque a busca devolve muitos PCs montados. GPUs e CPUs usam
   `prefixoBusca` ("placa de video", "processador"). Inclui marketplace (vendedores como Terabyte, Gigantec aparecem lá).
 - **Patoloco**: `<article class="product">`, preço em `.price-new .h1` (à vista PIX), `product-unavailable` = pula.
+- **AliExpress**: API de afiliados, `aliexpress.affiliate.product.query` em `api-sg.aliexpress.com/sync`, assinatura
+  HMAC-SHA256 (chaves ordenadas+valores, hex maiúsculo). Segredos `ALI_APP_KEY`, `ALI_APP_SECRET`, `ALI_TRACKING_ID` (opcional).
+  Formato montado a partir do SDK IOP, **ainda não testado com chave real**.
+- **Shopee**: Open API de afiliados (GraphQL `open-api.affiliate.shopee.com.br/graphql`, `productOfferV2`), header
+  `SHA256 Credential=<id>, Timestamp=<s>, Signature=sha256(id+ts+payload+secret)`. Segredos `SHOPEE_APP_ID`, `SHOPEE_APP_SECRET`.
+  **Não testado com chave real.** A API não informa novo/usado, então tudo entra como novo.
+- **Amazon**: PA-API 5 desligada em 2026; Creators API exige conta de Associados com vendas → só link. **Shein**: sem API → só link.
+- **Recusado**: web unlockers (Bright Data, ZenRows, ScrapingBee…), proxy residencial, navegador antidetecção e resolvedor de captcha (driblam anti-robô).
 - **Terabyte, Pichau, Gigantec**: 403 Cloudflare para robô → só link de busca, feed (`feeds.json`) ou registro manual.
 - Histórico: 1 registro por dia por grupo (todos/novo/usado/fontes). Se rodar 2x no dia, o dia = união das ofertas vistas no dia.
 - Outliers: depois do filtro por palavras, descarta < 35% ou > 250% da mediana (separado novo/usado). Sem teto fixo de preço
@@ -66,12 +74,14 @@ Dados coletados por robô (GitHub Actions 08h10/18h10 BRT, ou PC da loja) e salv
 - [x] Site PWA: busca, categorias, filtros (condição, loja, UF, faixa de preço, abaixo do normal), 6 ordenações,
       abas Produtos / Todas as ofertas / Achados / Favoritos, painel com gráfico + tabela por loja + ofertas, alertas de preço
 - [x] SFX com variações, toggle de som
-- [x] MCP, workflows, issue forms, README com tutorial, testes (12 passando)
+- [x] MCP, workflows, issue forms, README com tutorial, testes (15 passando)
+- [x] Fontes AliExpress e Shopee (APIs de afiliado; desligadas até ter chaves) + links Shein/AliExpress/Shopee no painel
 
 ## Falta / próximos passos
 
 - [ ] **Usuário**: ativar Pages (Settings → Pages → Source: GitHub Actions) se o deploy falhar
 - [ ] **Usuário**: criar app do Mercado Livre e cadastrar segredos (README §6)
+- [ ] **Usuário**: criar contas de afiliado AliExpress e Shopee e cadastrar as chaves (README §6.1); na 1ª coleta, conferir se a assinatura bate
 - [ ] **Usuário**: conseguir feed de afiliado/loja para Terabyte, Pichau, Gigantec (README §7)
 - [ ] Verificar se a coleta no GitHub Actions (IPs da Azure) passa na KaBuM/Patoloco; se não, usar `scripts/agendar-windows.ps1`
 - [ ] Médias ficam boas após ~1–2 semanas de histórico

@@ -9,6 +9,8 @@ import { normalizarProduto as normKabum } from '../fontes/kabum.mjs';
 import { lerXml, lerCsv } from '../fontes/feeds.mjs';
 import { lerFormularioIssue, campo } from '../lib/issue.mjs';
 import { ofertaCasa } from '../coletar.mjs';
+import * as ali from '../fontes/aliexpress.mjs';
+import * as shopee from '../fontes/shopee.mjs';
 
 test('lerPreco entende formato brasileiro', () => {
   assert.equal(lerPreco('R$ 2.499'), 2499);
@@ -124,4 +126,42 @@ test('formulário de issue', () => {
 
 test('normalizar remove acentos', () => {
   assert.equal(normalizar('Memória RAM'), 'memoria ram');
+});
+
+test('AliExpress: assinatura HMAC-SHA256 ordenada e leitura da resposta', async () => {
+  const { createHmac } = await import('node:crypto');
+  const p = { method: 'm', app_key: 'k', timestamp: '1', vazio: '' };
+  const esperado = createHmac('sha256', 's').update('app_keykmethodmtimestamp1').digest('hex').toUpperCase();
+  assert.equal(ali.assinar(p, 's'), esperado);
+  const json = { aliexpress_affiliate_product_query_response: { resp_result: { resp_code: 200, result: { products: { product: [
+    { product_id: 1, product_title: 'Placa de Video RTX 4060 8GB', target_sale_price: '1599.90', target_original_price: '2100.00', promotion_link: 'https://s.click.aliexpress.com/x', shop_name: 'Loja X' },
+    { product_id: 2, product_title: 'sem preço' },
+  ] } } } } };
+  const r = ali.extrairProdutos(json);
+  assert.equal(r.length, 1);
+  assert.equal(r[0].preco, 1599.9);
+  assert.equal(r[0].precoAntigo, 2100);
+  assert.equal(r[0].url, 'https://s.click.aliexpress.com/x');
+  assert.equal(ali.extrairProdutos({ aliexpress_affiliate_product_query_response: { resp_result: { resp_code: 405 } } }).length, 0);
+  assert.throws(() => ali.extrairProdutos({ error_response: { code: 'IncompleteSignature', msg: 'x' } }), /bloqueou/);
+});
+
+test('Shopee: assinatura SHA256 e leitura do GraphQL', async () => {
+  const { createHash } = await import('node:crypto');
+  assert.equal(shopee.assinar('id', 10, '{}', 'seg'), createHash('sha256').update('id10{}seg').digest('hex'));
+  const r = shopee.extrairProdutos({ data: { productOfferV2: { nodes: [
+    { itemId: 9, shopId: 3, productName: 'Memoria DDR5 32GB', priceMin: '899.9', priceMax: '999.9', offerLink: 'https://s.shopee.com.br/abc', shopName: 'Loja Y' },
+    { itemId: 10, productName: 'sem preço' },
+  ] } } });
+  assert.equal(r.length, 1);
+  assert.equal(r[0].id, 'shopee-3-9');
+  assert.equal(r[0].preco, 899.9);
+  assert.equal(r[0].loja, 'Shopee · Loja Y');
+  assert.throws(() => shopee.extrairProdutos({ errors: [{ message: 'Invalid Signature', extensions: { code: 10020 } }] }), /bloqueou/);
+});
+
+test('fontes de API ficam desligadas sem chaves', async () => {
+  delete process.env.ALI_APP_KEY; delete process.env.SHOPEE_APP_ID;
+  await assert.rejects(ali.pesquisar('rtx'), /sem chaves/);
+  await assert.rejects(shopee.pesquisar('rtx'), /sem chaves/);
 });

@@ -1,7 +1,7 @@
 // Service worker do Radar4Gamers.
 // App (HTML/CSS/JS/ícones/sons): cache primeiro, atualizado em segundo plano.
 // Dados (data/*.json): rede primeiro, com o cache como reserva offline.
-const VERSAO = 'radar-v2';
+const VERSAO = 'radar-v3';
 const APP = [
   './', './index.html', './manifest.webmanifest',
   './css/tokens.css', './css/app.css',

@@ -1,13 +1,16 @@
 // Registro das fontes de preço. Para adicionar uma loja com página pública acessível:
 // crie fontes/<loja>.mjs exportando { id, nome, pesquisar(termo) } e inclua em FONTES_FIXAS.
-// Lojas que bloqueiam robôs entram por feed (feeds.json) ou pelo registro manual de preço.
+// Lojas que bloqueiam robôs entram por API oficial (Mercado Livre, AliExpress, Shopee), feed (feeds.json)
+// ou pelo registro manual de preço. Nunca por proxy, "unlocker" ou resolvedor de captcha.
 import * as olx from './olx.mjs';
 import * as mercadolivre from './mercadolivre.mjs';
 import * as kabum from './kabum.mjs';
 import * as patoloco from './patoloco.mjs';
+import * as aliexpress from './aliexpress.mjs';
+import * as shopee from './shopee.mjs';
 import { carregarFeeds } from './feeds.mjs';
 
-export const FONTES_FIXAS = [olx, mercadolivre, kabum, patoloco];
+export const FONTES_FIXAS = [olx, mercadolivre, kabum, patoloco, aliexpress, shopee];
 
 export async function listarFontes() {
   return [...FONTES_FIXAS, ...(await carregarFeeds())];
