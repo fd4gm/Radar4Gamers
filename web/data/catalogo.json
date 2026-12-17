@@ -22,7 +22,8 @@
    ],
    "prefixoBusca": {
     "kabum": "placa de video"
-   }
+   },
+   "especifico": true
   },
   {
    "id": "processadores",
@@ -44,7 +45,8 @@
    ],
    "prefixoBusca": {
     "kabum": "processador"
-   }
+   },
+   "especifico": true
   },
   {
    "id": "placas-mae",
@@ -67,7 +69,8 @@
     "combo",
     "processador +",
     "+ processador"
-   ]
+   ],
+   "especifico": false
   },
   {
    "id": "memorias",
@@ -89,7 +92,8 @@
     "so-dimm",
     "celular",
     "cartao"
-   ]
+   ],
+   "especifico": false
   },
   {
    "id": "armazenamento",
@@ -115,7 +119,8 @@
     "cartao",
     "pendrive",
     "pen drive"
-   ]
+   ],
+   "especifico": false
   },
   {
    "id": "fontes",
@@ -136,7 +141,8 @@
     "fonte de bancada",
     "led",
     "camera"
-   ]
+   ],
+   "especifico": false
   },
   {
    "id": "monitores",
@@ -154,7 +160,8 @@
     "suporte",
     "braco",
     "cabo"
-   ]
+   ],
+   "especifico": false
   },
   {
    "id": "refrigeracao",
@@ -175,7 +182,8 @@
     "fan avulsa",
     "pasta termica",
     "notebook"
-   ]
+   ],
+   "especifico": false
   }
  ],
  "produtos": [

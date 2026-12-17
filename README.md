@@ -22,7 +22,7 @@ e mostra onde está mais barato e se o preço de hoje está bom.</p>
 - **Histórico diário**: todo dia o robô salva o mínimo, a mediana, a média e o máximo de cada peça. Ao abrir uma
   peça você vê o gráfico (7, 30, 90 dias ou tudo), separado por novo e usado, e a tabela por loja.
 - **"Está barato?"**: um selo compara o menor preço de hoje com a média dos menores preços dos últimos 30 dias.
-  A aba **Achados** lista anúncios pelo menos 15% abaixo da mediana do dia.
+  A aba **Achados** lista placas de vídeo e processadores 15% abaixo do quartil mais barato do dia (p25), e qualquer anúncio que baixou 5%+ desde a última coleta.
 - **Filtros e ordenação**: categoria, novo/usado, loja, estado (UF), faixa de preço, "só abaixo do normal"; ordenar por
   menor/maior preço, maior queda, maior economia, mais ofertas, nome.
 - **Favoritos e alerta de preço**: marque ♡ e defina um preço-alvo. Ao abrir o Radar, ele avisa (com som e notificação)

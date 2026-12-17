@@ -215,10 +215,13 @@ function renderLateral() {
     </a>`).join('');
 
   const fontes = estado.meta.fontes ?? {};
+  const porFonte = new Map();
+  (estado.ofertas ?? []).forEach((o) => porFonte.set(o.f, (porFonte.get(o.f) ?? 0) + 1));
+  for (const f of porFonte.keys()) if (!fontes[f]) fontes[f] = { estado: 'ok', nome: infoLoja(f).nome }; // feeds e registro manual
   const linhas = Object.entries(fontes).map(([id, s]) => `
     <div class="fonte-status" title="${esc(s.detalhe ?? '')}">
       <span class="ponto ${esc(s.estado)}"></span><span style="flex:1">${esc(infoLoja(id).nome ?? s.nome)}</span>
-      <span style="color:var(--texto-3)">${s.estado === 'ok' ? s.anuncios : s.estado === 'desligado' ? 'desligado' : 'bloqueado'}</span>
+      <span style="color:var(--texto-3)">${s.estado === 'ok' ? (porFonte.get(id) ?? 0) : s.estado === 'desligado' ? 'desligado' : 'bloqueado'}</span>
     </div>`).join('');
   $('#status').innerHTML = `<strong>Coleta automática</strong>
     <div style="margin-bottom:8px">Atualizado ${haQuanto(estado.meta.geradoEm)}</div>${linhas || '<div>Aguardando a primeira coleta.</div>'}`;
@@ -271,7 +274,7 @@ function renderShell() {
         ${lojasComDados.map((id) => `<button type="button" class="chip" data-loja="${esc(id)}" data-som="alternar"><span class="ponto" style="background:${infoLoja(id).cor}"></span>${esc(infoLoja(id).nome)}</button>`).join('')}
       </div>
       <div class="filtros__fim">
-        ${r.vista === 'produtos' ? '<button type="button" class="chip" id="f-abaixo" data-som="alternar">▼ Só abaixo da média</button>' : ''}
+        ${r.vista === 'produtos' ? '<button type="button" class="chip" id="f-abaixo" data-som="alternar">▼ Só abaixo do normal</button>' : ''}
         <button type="button" class="botao-texto" id="f-limpar">Limpar filtros</button>
       </div>
     </section>
@@ -398,7 +401,13 @@ function listaOfertas() {
   const medDe = (o) => { const p = estado.porId.get(o.p); return o.c === 'usado' ? (p?.medUsado ?? p?.med) : (p?.medNovo ?? p?.med); };
   lista = lista.map((o) => ({ ...o, ref: medDe(o) }));
   if (r.vista === 'oportunidades') {
-    lista = lista.filter((o) => o.ref && o.v <= o.ref * 0.85);
+    // achado = bem abaixo das ofertas baratas do dia (p25) ou preço que acabou de cair
+    // peças genéricas (fonte 850W, SSD 2TB…) variam por marca: lá só conta queda de preço do próprio anúncio
+    const p25De = (o) => { const p = estado.porId.get(o.p); if (!p?.especifico) return null; return o.c === 'usado' ? (p.p25Usado ?? p.p25) : (p.p25Novo ?? p.p25); };
+    lista = lista.filter((o) => {
+      const p25 = p25De(o);
+      return (p25 && o.v <= p25 * 0.85) || (o.va && o.v <= o.va * 0.95);
+    });
   }
   const desc = (o) => (o.ref ? (o.v - o.ref) / o.ref : 0);
   const ord = {
@@ -441,7 +450,7 @@ function linhaOferta(o, i, { mostrarProduto = true, melhor = false } = {}) {
 function renderOfertas() {
   const r = estado.rota;
   const lista = listaOfertas();
-  $('#contagem').textContent = `${lista.length} oferta${lista.length !== 1 ? 's' : ''}${r.vista === 'oportunidades' ? ' pelo menos 15% abaixo da mediana do dia' : ''}${r.q ? ` para “${r.q}”` : ''}`;
+  $('#contagem').textContent = `${lista.length} oferta${lista.length !== 1 ? 's' : ''}${r.vista === 'oportunidades' ? ' bem abaixo das ofertas mais baratas do dia ou com preço em queda' : ''}${r.q ? ` para “${r.q}”` : ''}`;
   if (!lista.length) return renderVazio();
   const visiveis = lista.slice(0, estado.pagina * POR_PAGINA);
   $('#resultados').innerHTML = `<div class="ofertas">${visiveis.map((o, i) => linhaOferta(o, i)).join('')}</div>
@@ -470,7 +479,7 @@ function renderVazio() {
       ${linksLojas(r.q)}
       <p style="margin-top:18px"><a class="botao" href="${urlIssue('novo-produto.yml', { nome: r.q, busca: r.q })}" target="_blank" rel="noopener">${ICONES.mais.replace('<svg', '<svg width="16" height="16"')} Monitorar “${esc(r.q)}”</a></p>`;
   } else if (r.vista === 'oportunidades') {
-    msg = '<h3>Nenhum achado agora</h3><p>Quando um anúncio aparecer 15% ou mais abaixo da mediana do dia, ele aparece aqui.</p>';
+    msg = '<h3>Nenhum achado agora</h3><p>Aparecem aqui placas de vídeo e processadores 15% abaixo do quartil mais barato do dia, e qualquer anúncio que baixou 5% ou mais desde a última coleta.</p>';
   } else {
     msg = '<h3>Nada com esses filtros</h3><p>Tente liberar algum filtro.</p>';
   }

@@ -297,6 +297,22 @@ body.sem-rede .offline { display: block; }
   .filtros__fim { margin-left: 0; }
   .campo { width: 90px; }
   .so-mobile { display: initial; }
+  h1 { font-size: 24px; }
+  .cabecalho { margin-bottom: 12px; }
+  .sub, .resumo-num { display: none; }
+  .rotulo { margin-bottom: 6px; }
+  .abas { width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .aba { white-space: nowrap; padding: 7px 12px; }
+  .filtros { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 8px; gap: 8px; margin-inline: -2px; }
+  .filtros > * { flex-shrink: 0; }
+  .filtros label[for="f-ordem"] { display: none; }
+  .filtros__lojas { flex-wrap: nowrap; }
+  .lateral { padding: 8px 10px; }
+  .cat svg { width: 18px; height: 18px; }
+  .det-acoes .botao { flex: 1 1 auto; }
+  .det-cabeca { grid-template-columns: 1fr; }
+  .det-cabeca__img { width: 132px; }
+  .tiles { grid-template-columns: repeat(2, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }

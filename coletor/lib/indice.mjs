@@ -44,6 +44,7 @@ export async function gerarIndice(catalogo, statusFontes) {
   const todas = [];
   let total = 0;
 
+  const especificas = new Set(catalogo.categorias.filter((c) => c.especifico).map((c) => c.id));
   for (const p of catalogo.produtos) {
     const hist = await lerJson(path.join(DADOS, 'historico', `${p.id}.json`), { dias: [] });
     const of = await lerJson(path.join(DADOS, 'ofertas', `${p.id}.json`), { ofertas: [] });
@@ -80,6 +81,10 @@ export async function gerarIndice(catalogo, statusFontes) {
       med,
       medNovo: ult?.novo?.med ?? null,
       medUsado: ult?.usado?.med ?? null,
+      especifico: p.especifico ?? especificas.has(p.categoria),
+      p25: ult?.todos?.p25 ?? null,
+      p25Novo: ult?.novo?.p25 ?? null,
+      p25Usado: ult?.usado?.p25 ?? null,
       media7: mediaPeriodo(dias, 'todos', 7),
       media30,
       media30Novo: mediaPeriodo(dias, 'novo', 30),

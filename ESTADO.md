@@ -54,7 +54,7 @@ Dados coletados por robô (GitHub Actions 08h10/18h10 BRT, ou PC da loja) e salv
   (RAM e GPU subiram muito em 2026; tetos fixos descartavam anúncios legítimos).
 - Variantes de VRAM viraram produtos separados (5060 Ti, 4060 Ti, 9060 XT em 8GB/16GB).
 - Selo "abaixo/acima do normal" = menor preço de hoje vs. média dos **menores** preços dos dias anteriores (`refMin`).
-  Sem dias anteriores = sem selo. Aba "Achados" = oferta ≥ 15% abaixo da mediana do dia (mesma condição).
+  Sem dias anteriores = sem selo. Aba "Achados" = (categoria `especifico`: GPU/CPU) oferta ≤ 85% do p25 do dia (mesma condição), ou qualquer oferta que caiu ≥ 5% vs. coleta anterior (`va`). Mediana gerava centenas de "achados" em peças genéricas.
 - Formulários por issue só são processados se o autor for OWNER/MEMBER/COLLABORATOR (repo público).
   O workflow reconhece pelo título (`[preço]` / `[novo produto]`) porque labels inexistentes são ignoradas.
 - Commits feitos com GITHUB_TOKEN não disparam outros workflows → `coletar.yml` e `formularios.yml` chamam `pages.yml` via `workflow_call`.

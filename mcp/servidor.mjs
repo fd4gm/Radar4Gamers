@@ -106,18 +106,21 @@ servidor.tool(
 
 servidor.tool(
   'achados',
-  'Anúncios pelo menos X% abaixo da mediana do dia da mesma peça e condição (possíveis oportunidades — confira o anúncio).',
+  'Possíveis oportunidades: placas de vídeo/processadores X% abaixo do quartil mais barato (p25) do dia (mesma condição), ou qualquer anúncio cujo preço caiu 5%+ desde a última coleta. Confira sempre o anúncio.',
   { desconto_minimo: z.number().min(1).max(90).default(15), limite: z.number().int().min(1).max(100).default(20) },
   async ({ desconto_minimo, limite }) => {
     const [{ produtos }, { ofertas }] = await Promise.all([ler('indice.json'), ler('todas-ofertas.json')]);
     const por = new Map(produtos.map((p) => [p.id, p]));
     const lista = ofertas.map((o) => {
       const p = por.get(o.p);
-      const ref = o.c === 'usado' ? (p?.medUsado ?? p?.med) : (p?.medNovo ?? p?.med);
-      return { o, p, ref, desc: ref ? (1 - o.v / ref) * 100 : 0 };
-    }).filter((x) => x.desc >= desconto_minimo).sort((a, b) => b.desc - a.desc).slice(0, limite);
-    return texto(lista.map(({ o, p, ref, desc }) => ({
-      peca: p?.nome, preco: brl(o.v), mediana_do_dia: brl(ref), desconto: `${desc.toFixed(1)}%`, loja: o.l ?? o.f, condicao: o.c, titulo: o.t, link: o.u,
+      const p25 = !p?.especifico ? null : o.c === 'usado' ? (p.p25Usado ?? p.p25) : (p.p25Novo ?? p.p25);
+      const med = o.c === 'usado' ? (p?.medUsado ?? p?.med) : (p?.medNovo ?? p?.med);
+      return { o, p, p25, med, desc: p25 ? (1 - o.v / p25) * 100 : 0, caiu: o.va && o.va > o.v ? o.va - o.v : 0 };
+    }).filter((x) => x.desc >= desconto_minimo || (x.caiu && x.caiu / x.o.va >= 0.05))
+      .sort((a, b) => b.desc - a.desc).slice(0, limite);
+    return texto(lista.map(({ o, p, p25, med, desc, caiu }) => ({
+      peca: p?.nome, preco: brl(o.v), quartil_barato_do_dia: brl(p25), mediana_do_dia: brl(med),
+      abaixo_do_quartil: `${desc.toFixed(1)}%`, caiu: caiu ? brl(caiu) : null, loja: o.l ?? o.f, condicao: o.c, titulo: o.t, link: o.u,
     })));
   },
 );
