@@ -83,6 +83,9 @@ Dados coletados por robô (GitHub Actions 08h10/18h10 BRT, ou PC da loja) e salv
 
 ## Feito
 
+- **Alerta em reais (18/12/2026)**: pedido atual substitui teto+percentual pela diferença mínima
+  de R$ 300 para a RTX 5060. Regra local ativa, modo desconto-reais; nova/usada separadas.
+  Referência automática exige 3 dias anteriores válidos. Sem base não dispara; sem cron ativado.
 - **Diagnóstico nacional/lojas (18/12/2026)**: OLX nacional usa URL da categoria GPU e timeout de 90s.
   Um teste funcionou; repetição bloqueou. Não considerar estável. Categoria genérica Peças de Hardware
   aceita somente quando o título identifica o modelo GPU correto; Ti continua separado.
@@ -96,6 +99,9 @@ Dados coletados por robô (GitHub Actions 08h10/18h10 BRT, ou PC da loja) e salv
   Cancelamento só reativa por comando; pausa expira automaticamente. Grupos não entram; bloqueio cancela.
   Cadastro/cursor locais ignorados, deduplicação por pessoa e releitura da assinatura antes de cada envio.
   Listener de comandos separado do monitor pago; sem assinantes ativos não coleta. Sem início automático no Windows.
+- [x] Envio real Telegram confirmado para o único assinante ativo: anúncio OLX RTX 5060 Gigabyte
+  R$ 2.800/SP, claramente TESTE de coleta anterior, sem alegação de desconto verificado.
+  Regra de diferença absoluta implementada e configurada; 40 testes passam.
 - [x] Pichau validada de ponta a ponta: 10 RTX 5060 salvas, menor R$ 3.499,99 PIX.
   Duas leituras remotas com UNBLOCKER funcionaram; parser distingue BR/en-US e links relativos.
   39 testes passam. Sem alertas enviados nem ativação de buscas contínuas.
@@ -124,8 +130,9 @@ Dados coletados por robô (GitHub Actions 08h10/18h10 BRT, ou PC da loja) e salv
 ## Falta / próximos passos
 
 - [ ] **Telegram**: pessoas devem enviar `/start` no privado de `@Radar4Gamers_bot`.
-  Faltam limites RTX 5060 nova/usada + percentual; `alertas.local.json` continua desativado.
-  Validar alerta real depois de definir regras. Monitor pago contínuo não ativado; listener precisa do PC ligado.
+  RTX 5060 configurada para R$ 300 abaixo da referência; aguardar histórico suficiente ou definir
+  referência explícita por condição. Teste de envio confirmado. Monitor contínuo não ativado;
+  listener precisa do PC ligado. Pesquisa salva genérica e intervalo de 5h ainda não implementados.
 - [ ] **Apify nacional/lojas**: estabilizar OLX nacional (sucesso seguido de bloqueio).
   Terabyte validada somente por amostra de categoria GPU; busca por modelo ainda não funciona.
   Pichau resolvida com Actor oficial aprovado + UNBLOCKER; manter orçamento e conferir mudanças de layout.

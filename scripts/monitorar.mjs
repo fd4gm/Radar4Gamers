@@ -5,6 +5,7 @@ import { spawn } from 'node:child_process';
 import { RAIZ, lerJson } from '../coletor/lib/arquivos.mjs';
 import { carregarEnv } from '../coletor/lib/env.mjs';
 import { destinatariosAtivos } from '../coletor/lib/assinantes.mjs';
+import { regraValida } from '../coletor/lib/alertas.mjs';
 carregarEnv();
 const args = process.argv.slice(2);
 const continuar = args.includes('--continuo');
@@ -21,7 +22,7 @@ try {
     if (!produtos.length) throw new Error('Nenhuma regra ativa. Configure alertas.local.json antes de consumir créditos');
     for (const id of produtos) {
       const r = cfg.regras[id];
-      if (!Object.values(r.maximo ?? {}).some(v => Number.isFinite(v) && v > 0) || !(r.descontoMinimoPct > 0 && r.descontoMinimoPct < 100)) throw new Error(`Regra inválida: ${id}; configure teto e percentual`);
+      if (!regraValida(r)) throw new Error(`Regra inválida: ${id}; configure desconto em reais ou teto e percentual`);
     }
     if (!process.env.TELEGRAM_BOT_TOKEN) throw new Error('Configure o token Telegram antes de monitorar');
     if (!(await destinatariosAtivos()).length) {

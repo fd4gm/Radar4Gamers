@@ -54,6 +54,14 @@ e mostra onde está mais barato e se o preço de hoje está bom.</p>
 
 ### Apify e alertas Telegram
 
+**Regra local atual (18/12/2026):** RTX 5060 com `ativo: true`, `modo: "desconto-reais"`
+e `descontoMinimoReais: 300`. Alerta quando `referência - preço >= 300`, sem exigir o antigo
+teto/percentual. Referência separada entre nova/usada: média dos mínimos dos dias anteriores,
+com pelo menos 3 dias válidos (até 30 registros). Sem histórico suficiente, não há sinal.
+O modo anterior `teto-percentual` continua disponível. A configuração não inicia coletas:
+o monitor contínuo segue desligado. Um anúncio OLX foi enviado como TESTE no privado,
+identificado como coleta anterior e sem afirmar desconto comprovado.
+
 **Diagnóstico de 18/12/2026:** OLX nacional funcionou pela categoria de GPUs (11 RTX 5060
 válidas, em 9 UFs), mas a repetição bloqueou: ainda é instável. Dados válidos foram preservados.
 Terabyte funciona pela categoria de GPUs, amostra de 20 produtos por rodada, com cache entre

@@ -9,20 +9,33 @@ export function referenciaHistorica(dias, condicao, hoje = hojeSP()) {
   return precos.length >= 3 ? precos.reduce((a, b) => a + b, 0) / precos.length : null;
 }
 
+export function regraValida(regra) {
+  if (regra?.modo === 'desconto-reais') return Number.isFinite(regra.descontoMinimoReais) && regra.descontoMinimoReais > 0;
+  if (regra?.modo && regra.modo !== 'teto-percentual') return false;
+  return Object.values(regra?.maximo ?? {}).some(v => Number.isFinite(v) && v > 0)
+    && Number.isFinite(regra?.descontoMinimoPct) && regra.descontoMinimoPct > 0 && regra.descontoMinimoPct < 100;
+}
+
 export function avaliarAlerta(oferta, regra, referencia, agora = Date.now()) {
   if (!regra?.ativo || !['novo', 'usado'].includes(oferta.condicao) || oferta.ativo === false) return null;
+  if (!regraValida(regra)) return null;
   if (!oferta.estado || !/novo|usado|new|used/i.test(oferta.estado)) return null;
   const idade = agora - Date.parse(oferta.verificadoEm);
   if (!Number.isFinite(idade) || idade < -60000 || idade > 15 * 60000) return null;
   const teto = regra.maximo?.[oferta.condicao];
   const base = regra.referencia?.[oferta.condicao] ?? referencia;
   const percentual = regra.descontoMinimoPct;
-  if (!(Number.isFinite(teto) && teto > 0 && Number.isFinite(base) && base > 0 && Number.isFinite(percentual) && percentual > 0 && percentual < 100)) return null;
-  if (!(oferta.preco > 0 && oferta.preco <= teto)) return null;
+  if (!(Number.isFinite(base) && base > 0 && Number.isFinite(oferta.preco) && oferta.preco > 0)) return null;
   const desconto = (1 - oferta.preco / base) * 100;
-  if (desconto + 1e-9 < percentual) return null;
+  const economia = base - oferta.preco;
+  if (regra.modo === 'desconto-reais') {
+    if (economia + 1e-9 < regra.descontoMinimoReais) return null;
+  } else {
+    if (!(Number.isFinite(teto) && teto > 0 && oferta.preco <= teto)) return null;
+    if (desconto + 1e-9 < percentual) return null;
+  }
   if (regra.somenteFreteGratis && oferta.freteGratis !== true) return null;
-  return { teto, referencia: base, desconto };
+  return { teto: regra.modo === 'desconto-reais' ? null : teto, referencia: base, desconto, economia };
 }
 
 const moeda = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -33,7 +46,7 @@ export function mensagemAlerta(produto, oferta, sinal) {
   return [
     `Radar4Gamers — ${produto.nome}`,
     `${moeda(oferta.preco)} · ${oferta.condicao.toUpperCase()} · ${oferta.loja || oferta.fonte}`,
-    `${sinal.desconto.toFixed(1)}% abaixo da referência (${moeda(sinal.referencia)}); teto ${moeda(sinal.teto)}`,
+    `${moeda(sinal.economia ?? sinal.referencia - oferta.preco)} abaixo da referência (${moeda(sinal.referencia)}; ${sinal.desconto.toFixed(1)}%)${sinal.teto ? `; teto ${moeda(sinal.teto)}` : ''}`,
     `${oferta.cidade || 'Cidade não informada'} / ${oferta.uf || 'UF não informada'}${oferta.uf === 'SP' ? ' · Prioridade SP' : ''}`,
     oferta.freteGratis === true ? 'Frete grátis anunciado — confirme para seu CEP' : oferta.entrega ? 'Entrega disponível; frete grátis não confirmado' : 'Entrega não confirmada; verificar com vendedor',
     `Estado informado: ${oferta.estado || 'não detalhado (condição precisa de confirmação)'}`,

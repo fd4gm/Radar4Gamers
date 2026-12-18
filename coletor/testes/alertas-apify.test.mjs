@@ -31,6 +31,22 @@ test('referência histórica separa condição e exclui hoje; mínimo três dias
   assert.equal(referenciaHistorica(dias.slice(2), 'usado', '2026-12-18'), null);
 });
 
+test('desconto em reais aceita exatamente R$ 300 e não inventa referência', () => {
+  const r = { ativo: true, modo: 'desconto-reais', descontoMinimoReais: 300 };
+  const o = { ...oferta, preco: 3300 };
+  const sinal = avaliarAlerta(o, r, 3600, agora);
+  assert.equal(sinal.economia, 300);
+  assert.equal(sinal.teto, null);
+  assert.equal(avaliarAlerta({ ...o, preco: 3300.01 }, r, 3600, agora), null);
+  assert.equal(avaliarAlerta(o, r, null, agora), null);
+  assert.equal(avaliarAlerta(o, r, 3600, agora + 16 * 60000), null);
+  assert.equal(avaliarAlerta(o, { ...r, descontoMinimoReais: -300 }, 3600, agora), null);
+  assert.equal(avaliarAlerta(o, { ...r, referencia: { novo: 4000 } }, null, agora), null);
+  const mensagem = mensagemAlerta({ nome: 'RTX 5060' }, o, sinal);
+  assert.match(mensagem, /300,00 abaixo/);
+  assert.doesNotMatch(mensagem, /teto/);
+});
+
 test('deduplicação bloqueia mesmo preço, aumento, pequena queda e envio incerto', () => {
   assert.equal(deveNotificar(null, 3285), true);
   for (const preco of [3300, 3285, 3250]) assert.equal(deveNotificar({ preco: 3285, status: 'enviado' }, preco), false);
