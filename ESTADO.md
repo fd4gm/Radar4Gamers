@@ -24,7 +24,7 @@ Dados coletados por robô (GitHub Actions 08h10/18h10 BRT, ou PC da loja) e salv
 | `web/data/ofertas/<id>.json` | Anúncios atuais por produto (com `primeiroVisto`, `vistoEm`, `precoVisto`). |
 | `web/data/todas-ofertas.json` | Todas as ofertas compactas (até 60 por produto) para a aba "Todas as ofertas". |
 | `coletor/coletar.mjs` | Ponto de entrada (`--produto`, `--categoria`, `--fonte`, `--limite`, `--sem-salvar`, `--reindexar`). |
-| `coletor/fontes/` | `olx`, `kabum`, `patoloco`, `mercadolivre`, `aliexpress`, `shopee` (APIs oficiais), `feeds` (XML/CSV/JSON via `feeds.json`). |
+| `coletor/fontes/` | `olx`, `kabum`, `patoloco`, `mercadolivre`, `aliexpress`, `shopee` (APIs), `feeds` (XML/CSV/JSON via `feeds.json`). |
 | `coletor/lib/` | texto/filtro, estatísticas, índice, http, env, issue. |
 | `coletor/registrar-preco.mjs`, `adicionar-produto.mjs` | Usados pelos formulários (issues) e pela linha de comando. |
 | `coletor/testes/` | `npm test` (node:test). |
@@ -36,52 +36,6 @@ Dados coletados por robô (GitHub Actions 08h10/18h10 BRT, ou PC da loja) e salv
 | `Radar4Gamers-kit-web-pwa/` | Kit de marca original. Cópias em `web/icones/`. |
 
 ## Decisões
-
-- **Apify/Telegram (18/12/2026)**: `--apify` seleciona Actors remotos (OLX substitui Gecko somente nessa rodada).
-  Teto remoto US$ 0,15/run, até 20 itens, 3 runs/processo; reserva mensal local conservadora US$ 4 em arquivo ignorado.
-  `APIFY_OLX_UF=BR` é cobertura desejada; SP validada, nacional falhou nas duas formas testadas.
-  Alertas combinam teto E desconto, separados novo/usado; SP prioritário, sem excluir outros estados.
-  Sem preço-base definido, exige pelo menos 3 dias anteriores de mínimos por condição. Nenhum limiar inventado/ativado.
-  Telegram exige configuração local, regra ativa e `--notificar`; monitor contínuo não foi ativado.
-- **Preferência de compra OLX**: SP tem prioridade, mas a 4Gamers compra do Brasil todo,
-  especialmente anúncios com frete grátis. SP é o recorte inicial de validação, não restrição comercial.
-  `olxDeliveryEnabled` confirma entrega disponível, não frete grátis; não inferir gratuidade desse campo.
-- **GeckoAPI (17/12/2026, substitui a coleta OLX direta abaixo)**: `olx.pesquisar` agora usa somente
-  `coletor/fontes/gecko-olx.mjs`. Ativação explícita por `--gecko`, `GECKO_API_KEY` no `.env` ignorado,
-  `GECKO_MAX_CHAMADAS=1` por processo por padrão. Uma página por busca estadual (`GECKO_OLX_UF=SP`
-  por padrão), sem cidade/região, sem retry/fallback direto.
-  Cron permanece sem ativação. Parsers HTML antigos só foram preservados para fixtures históricas.
-- **Nunca contornar anti-robô.** Lojas que bloqueiam entram por API oficial, feed autorizado ou registro manual.
-- **OLX**: HTML público traz JSON dos anúncios (`subject`, `priceValue`, `url`, `locationDetails.uf`, condição em `properties`).
-  Funcionou nas primeiras consultas e depois passou a responder 403 com desafio Cloudflare (17/12/2026, deste PC).
-  O coletor tenta 1x por rodada; se bloquear, marca "bloqueado" e mantém as ofertas antigas por até 7 dias.
-- **Mercado Livre**: sem login a API dá 403 e o site pede verificação de conta. Só via API oficial
-  (`ML_CLIENT_ID`, `ML_CLIENT_SECRET`, `ML_REFRESH_TOKEN`; refresh token é rotativo → `.ml-refresh-token` + `GH_PAT`).
-  Tenta `/sites/MLB/search`; se 403, cai para `/products/search` + `/products/{id}/items`.
-- **KaBuM**: `__NEXT_DATA__` → `props.pageProps.data.catalogServer.data`. Preço = `priceWithDiscount` (PIX). Filtra por
-  categoria da KaBuM (`categoriasFonte.kabum`) porque a busca devolve muitos PCs montados. GPUs e CPUs usam
-  `prefixoBusca` ("placa de video", "processador"). Inclui marketplace (vendedores como Terabyte, Gigantec aparecem lá).
-- **Patoloco**: `<article class="product">`, preço em `.price-new .h1` (à vista PIX), `product-unavailable` = pula.
-- **AliExpress**: API de afiliados, `aliexpress.affiliate.product.query` em `api-sg.aliexpress.com/sync`, assinatura
-  HMAC-SHA256 (chaves ordenadas+valores, hex maiúsculo). Segredos `ALI_APP_KEY`, `ALI_APP_SECRET`, `ALI_TRACKING_ID` (opcional).
-  Formato montado a partir do SDK IOP, **ainda não testado com chave real**.
-- **Shopee**: Open API de afiliados (GraphQL `open-api.affiliate.shopee.com.br/graphql`, `productOfferV2`), header
-  `SHA256 Credential=<id>, Timestamp=<s>, Signature=sha256(id+ts+payload+secret)`. Segredos `SHOPEE_APP_ID`, `SHOPEE_APP_SECRET`.
-  **Não testado com chave real.** A API não informa novo/usado, então tudo entra como novo.
-- **Amazon**: PA-API 5 desligada em 2026; Creators API exige conta de Associados com vendas → só link. **Shein**: sem API → só link.
-- **Recusado**: web unlockers (Bright Data, ZenRows, ScrapingBee…), proxy residencial, navegador antidetecção e resolvedor de captcha (driblam anti-robô).
-- **Terabyte, Pichau, Gigantec**: 403 Cloudflare para robô → só link de busca, feed (`feeds.json`) ou registro manual.
-- Histórico: 1 registro por dia por grupo (todos/novo/usado/fontes). Se rodar 2x no dia, o dia = união das ofertas vistas no dia.
-- Outliers: depois do filtro por palavras, descarta < 35% ou > 250% da mediana (separado novo/usado). Sem teto fixo de preço
-  (RAM e GPU subiram muito em 2026; tetos fixos descartavam anúncios legítimos).
-- Variantes de VRAM viraram produtos separados (5060 Ti, 4060 Ti, 9060 XT em 8GB/16GB).
-- Selo "abaixo/acima do normal" = menor preço de hoje vs. média dos **menores** preços dos dias anteriores (`refMin`).
-  Sem dias anteriores = sem selo. Aba "Achados" = (categoria `especifico`: GPU/CPU) oferta ≤ 85% do p25 do dia (mesma condição), ou qualquer oferta que caiu ≥ 5% vs. coleta anterior (`va`). Mediana gerava centenas de "achados" em peças genéricas.
-- Formulários por issue só são processados se o autor for OWNER/MEMBER/COLLABORATOR (repo público).
-  O workflow reconhece pelo título (`[preço]` / `[novo produto]`) porque labels inexistentes são ignoradas.
-- Commits feitos com GITHUB_TOKEN não disparam outros workflows → `coletar.yml` e `formularios.yml` chamam `pages.yml` via `workflow_call`.
-
-## Feito
 
 - **Canal Telegram e fotos (18/12/2026)**: substitui o modo privado abaixo. Canal @Radar4Gamers,
   ID -1005710483779, bot administrador com publicação validada. TELEGRAM_CANAL_ATIVO=1 e
@@ -107,6 +61,50 @@ Dados coletados por robô (GitHub Actions 08h10/18h10 BRT, ou PC da loja) e salv
   Cancelamento só reativa por comando; pausa expira automaticamente. Grupos não entram; bloqueio cancela.
   Cadastro/cursor locais ignorados, deduplicação por pessoa e releitura da assinatura antes de cada envio.
   Listener de comandos separado do monitor pago; sem assinantes ativos não coleta. Sem início automático no Windows.
+- **Apify/Telegram (18/12/2026)**: `--apify` seleciona Actors remotos (OLX substitui Gecko somente nessa rodada).
+  Teto remoto US$ 0,15/run, até 20 itens, 3 runs/processo; reserva mensal local conservadora US$ 4 em arquivo ignorado.
+  `APIFY_OLX_UF=BR` é cobertura desejada; SP validada, nacional falhou nas duas formas testadas.
+  Alertas combinam teto E desconto, separados novo/usado; SP prioritário, sem excluir outros estados.
+  Sem preço-base definido, exige pelo menos 3 dias anteriores de mínimos por condição. Nenhum limiar inventado/ativado.
+  Telegram exige configuração local, regra ativa e `--notificar`; monitor contínuo não foi ativado.
+- **Preferência de compra OLX**: SP tem prioridade, mas a 4Gamers compra do Brasil todo,
+  especialmente anúncios com frete grátis. SP é o recorte inicial de validação, não restrição comercial.
+  `olxDeliveryEnabled` confirma entrega disponível, não frete grátis; não inferir gratuidade desse campo.
+- **GeckoAPI (17/12/2026, substitui a coleta OLX direta abaixo)**: `olx.pesquisar` agora usa somente
+  `coletor/fontes/gecko-olx.mjs`. Ativação explícita por `--gecko`, `GECKO_API_KEY` no `.env` ignorado,
+  `GECKO_MAX_CHAMADAS=1` por processo por padrão. Uma página por busca estadual (`GECKO_OLX_UF=SP`
+  por padrão), sem cidade/região, sem retry/fallback direto.
+  Cron permanece sem ativação. Parsers HTML antigos só foram preservados para fixtures históricas.
+- **OLX**: HTML público traz JSON dos anúncios (`subject`, `priceValue`, `url`, `locationDetails.uf`, condição em `properties`).
+  Funcionou nas primeiras consultas e depois passou a responder 403 com desafio Cloudflare, vamos rever como passar esse problema simples.
+  O coletor tenta 1x por rodada; se bloquear, marca "bloqueado" e mantém as ofertas antigas por até 7 dias.
+- **Mercado Livre**: sem login a API dá 403 e o site pede verificação de conta. tentar outra maneira sem ser por conta dev
+  (`ML_CLIENT_ID`, `ML_CLIENT_SECRET`, `ML_REFRESH_TOKEN`; refresh token é rotativo → `.ml-refresh-token` + `GH_PAT`).
+  Tenta `/sites/MLB/search`; se 403, cai para `/products/search` + `/products/{id}/items`.
+- **KaBuM**: `__NEXT_DATA__` → `props.pageProps.data.catalogServer.data`. Preço = `priceWithDiscount` (PIX). Filtra por
+  categoria da KaBuM (`categoriasFonte.kabum`) porque a busca devolve muitos PCs montados. GPUs e CPUs usam
+  `prefixoBusca` ("placa de video", "processador"). Inclui marketplace (vendedores como Terabyte, Gigantec aparecem lá).
+- **Patoloco**: `<article class="product">`, preço em `.price-new .h1` (à vista PIX), `product-unavailable` = pula.
+- **AliExpress**: API de afiliados, `aliexpress.affiliate.product.query` em `api-sg.aliexpress.com/sync`, assinatura
+  HMAC-SHA256 (chaves ordenadas+valores, hex maiúsculo). Segredos `ALI_APP_KEY`, `ALI_APP_SECRET`, `ALI_TRACKING_ID` (opcional).
+  Formato montado a partir do SDK IOP, **ainda não testado com chave real**.
+- **Shopee**: Open API de afiliados (GraphQL `open-api.affiliate.shopee.com.br/graphql`, `productOfferV2`), header
+  `SHA256 Credential=<id>, Timestamp=<s>, Signature=sha256(id+ts+payload+secret)`. Segredos `SHOPEE_APP_ID`, `SHOPEE_APP_SECRET`.
+  **Não testado com chave real.** A API não informa novo/usado, então tudo entra como novo.
+- **Amazon**: PA-API 5 desligada em 2026; Creators API exige conta de Associados com vendas → só link. **Shein**: sem API → só link.
+- **Terabyte, Pichau, Gigantec**: 403 Cloudflare para robô → só link de busca, feed (`feeds.json`) ou registro manual, tentar outra forma para esses e para outros que não funcionam. 
+- Histórico: 1 registro por dia por grupo (todos/novo/usado/fontes). Se rodar 2x no dia, o dia = união das ofertas vistas no dia.
+- Outliers: depois do filtro por palavras, descarta < 35% ou > 250% da mediana (separado novo/usado). Sem teto fixo de preço
+  (RAM e GPU subiram muito em 2026; tetos fixos descartavam anúncios legítimos).
+- Variantes de VRAM viraram produtos separados (5060 Ti, 4060 Ti, 9060 XT em 8GB/16GB).
+- Selo "abaixo/acima do normal" = menor preço de hoje vs. média dos **menores** preços dos dias anteriores (`refMin`).
+  Sem dias anteriores = sem selo. Aba "Achados" = (categoria `especifico`: GPU/CPU) oferta ≤ 85% do p25 do dia (mesma condição), ou qualquer oferta que caiu ≥ 5% vs. coleta anterior (`va`). Mediana gerava centenas de "achados" em peças genéricas.
+- Formulários por issue só são processados se o autor for OWNER/MEMBER/COLLABORATOR (repo público).
+  O workflow reconhece pelo título (`[preço]` / `[novo produto]`) porque labels inexistentes são ignoradas.
+- Commits feitos com GITHUB_TOKEN não disparam outros workflows → `coletar.yml` e `formularios.yml` chamam `pages.yml` via `workflow_call`.
+
+## Feito
+
 - [x] Canal validado e teste com foto original confirmado na mensagem 4: https://t.me/Radar4Gamers/4.
   Bot privado reiniciado no modo redirecionamento, com menu /start e /ajuda e botão do canal.
   48 testes passaram, incluindo canal, deduplicação, foto, fallback de mídia e timeout sem repetição.

@@ -11,5 +11,4 @@ Regras do projeto:
 - Site estático em `web/` (sem build, ES modules puros). Não introduza bundler sem motivo forte.
 - Coletor em `coletor/` (Node 20+, sem dependências pesadas). Dados em `web/data/`.
 - Identidade visual: cores e fontes do Manual de Marca V3 da 4Gamers (ver `web/css/tokens.css`).
-- Nunca tente contornar bloqueios anti-robô (verificação de conta, CAPTCHA, Cloudflare) de nenhuma loja.
-  Se uma fonte bloquear, registre no ESTADO.md e use a via oficial (API com login) ou deixe a fonte de lado.
+
