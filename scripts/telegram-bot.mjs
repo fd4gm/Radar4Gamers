@@ -30,8 +30,14 @@ try {
   const webhook = await chamarTelegram('getWebhookInfo');
   if (webhook.url) throw new Error('Bot possui webhook ativo; não removido. Rever integração antes de usar polling');
   if (configurar) {
-    await chamarTelegram('setMyCommands', { commands: COMANDOS_BOT, scope: { type: 'all_private_chats' } });
-    await chamarTelegram('setMyDescription', { description: 'Receba oportunidades de placas de vídeo no privado. Envie /start para começar; /pausar, /parar e /voltar controlam os alertas.' });
+    const canal = process.env.TELEGRAM_PRIVADOS_ATIVOS === '0';
+    await chamarTelegram('setMyCommands', { commands: canal ? [
+      { command: 'start', description: 'Abrir o canal de ofertas Radar4Gamers' },
+      { command: 'ajuda', description: 'Como acompanhar e controlar as notificações do canal' },
+    ] : COMANDOS_BOT, scope: { type: 'all_private_chats' } });
+    await chamarTelegram('setMyDescription', { description: canal
+      ? 'As oportunidades estão no canal @Radar4Gamers. Envie /start para acessar o canal e acompanhar os anúncios.'
+      : 'Receba oportunidades de placas de vídeo no privado. Envie /start para começar; /pausar, /parar e /voltar controlam os alertas.' });
   }
   console.log(`Bot @${bot.username} pronto para mensagens privadas. Não executa coletas pagas.`);
   let falhas = 0;
@@ -45,6 +51,7 @@ try {
         if (!resposta) continue;
         try {
           await chamarTelegram('sendMessage', { chat_id: resposta.chat, text: resposta.text,
+            ...(resposta.reply_markup ? { reply_markup: resposta.reply_markup } : {}),
             link_preview_options: { is_disabled: true }, allow_paid_broadcast: false });
           respondidas++;
         } catch (e) {

@@ -127,7 +127,25 @@ referência/desconto, teto, loja, cidade/UF, entrega/frete e URL. Confirme frete
 No máximo 5 envios por pessoa/produto/rodada; mesmo anúncio só volta a avisar com queda superior a 2% sobre o último envio.
 Timeout de Telegram fica pendente para conferência manual, evitando duplicar uma mensagem possivelmente entregue.
 
-#### Ativar o Telegram
+#### Telegram: canal ativo
+
+As ofertas são enviadas ao [canal Radar4Gamers](https://t.me/Radar4Gamers).
+Configuração local: `TELEGRAM_CANAL_ATIVO=1`, `TELEGRAM_CANAL_ID=-1005710483779`
+e `TELEGRAM_PRIVADOS_ATIVOS=0`. O bot precisa ser administrador com permissão para postar.
+Quem conversar com o bot recebe um botão para abrir o canal, não uma assinatura privada.
+Para pausar notificações, silencie o canal; para parar, saia; para voltar, entre novamente.
+Após mudar o modo, reinicie `npm run telegram:bot -- --configurar` para atualizar menu e descrição.
+
+Os alertas usam a foto original já coletada, sem novas chamadas Apify/Gecko. Se o Telegram
+recusar a URL da OLX, o bot baixa diretamente a imagem de `img.olx.com.br` e envia o arquivo
+(limite de 10 MB, sem redirecionamentos). Se a foto falhar explicitamente, envia texto.
+Sem foto ou com legenda acima de 1.024 caracteres, preserva todas as informações em texto.
+Timeout de envio não dispara repetição automática. Não é necessário buscar imagens genéricas.
+Teste real com foto confirmado em https://t.me/Radar4Gamers/4.
+
+#### Modo privado legado (desativado nesta instalação)
+
+As instruções e comandos abaixo só se aplicam com `TELEGRAM_PRIVADOS_ATIVOS=1`.
 
 1. Crie o bot pelo [BotFather](https://t.me/BotFather) (`/newbot`) e salve o token no `.env` como `TELEGRAM_BOT_TOKEN`.
 2. Execute `npm run telegram:bot -- --configurar` no PC para configurar o menu e atender mensagens privadas.
@@ -164,7 +182,8 @@ O monitor para em falha da coleta, erro de envio ou orçamento insuficiente. Ctr
 `.radar-monitor.lock` após interrupção, confirme que não há processo ativo antes de removê-lo.
 O monitor local salva dados, mas não faz push automático do site. Nenhum monitor contínuo foi ativado.
 O atendimento dos comandos e o monitor de preços são processos separados: ambos precisam do PC ligado.
-O bot sozinho não consome créditos de coleta. Sem assinantes ativos o monitor não faz buscas pagas.
+O bot sozinho não consome créditos de coleta. Sem destinatários ativos o monitor não faz buscas pagas;
+um canal configurado conta como destinatário, mesmo sem assinantes privados.
 O Radar pode ficar fechado; os alertas de favoritos do navegador são separados e continuam locais.
 Após reiniciar o PC, execute novamente `npm run telegram:bot`; não foi instalado início automático.
 

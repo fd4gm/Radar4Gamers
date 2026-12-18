@@ -2,7 +2,8 @@ import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { RAIZ, DADOS, lerJson, hojeSP } from './arquivos.mjs';
-import { destinatariosAtivos, pararAssinante } from './assinantes.mjs';
+import { pararAssinante } from './assinantes.mjs';
+import { canalTelegram, destinosTelegram } from './destinos-telegram.mjs';
 
 export function referenciaHistorica(dias, condicao, hoje = hojeSP()) {
   const precos = dias.filter(d => d.d < hoje).slice(-30).map(d => d[condicao]?.min).filter(v => Number.isFinite(v) && v > 0);
@@ -54,19 +55,53 @@ export function mensagemAlerta(produto, oferta, sinal) {
   ].join('\n');
 }
 
-export async function enviarTelegram(texto, { env = process.env, chatId, requisitar = (...a) => fetch(...a) } = {}) {
+async function baixarFotoOlx(url, requisitar) {
+  if (new URL(url).hostname !== 'img.olx.com.br') return null;
+  const r = await requisitar(url, { redirect: 'error', signal: AbortSignal.timeout(15000) });
+  if (!r.ok || !/^image\/(jpeg|png|webp)(;|$)/i.test(r.headers.get('content-type') ?? '')) return null;
+  const partes = []; let bytes = 0;
+  for await (const parte of r.body) {
+    bytes += parte.length;
+    if (bytes > 10 * 1024 * 1024) throw new Error('Foto excede limite');
+    partes.push(parte);
+  }
+  return new Blob(partes, { type: r.headers.get('content-type') });
+}
+
+export async function enviarTelegram(texto, { env = process.env, chatId, imagem, arquivoFoto,
+  requisitarImagem = (...a) => fetch(...a), requisitar = (...a) => fetch(...a) } = {}) {
   const token = env.TELEGRAM_BOT_TOKEN?.trim();
   const chat = String(chatId ?? '').trim();
-  if (!token || !/^[1-9]\d*$/.test(chat)) throw new Error('Configure o bot e um destinatário privado inscrito');
+  if (!token || (!/^[1-9]\d*$/.test(chat) && chat !== canalTelegram(env))) throw new Error('Configure o bot e um destinatário privado ou canal autorizado');
+  let foto = null;
+  try { const u = new URL(imagem); if (u.protocol === 'https:' && !u.username && !u.password && texto.length <= 1024) foto = u.href; } catch { /* sem foto válida: texto */ }
+  const dados = { chat_id: chat, disable_notification: false,
+    ...(foto ? { photo: foto, caption: texto } : { text: texto, link_preview_options: { is_disabled: true } }),
+    allow_paid_broadcast: false };
+  let body = JSON.stringify(dados);
+  let headers = { 'Content-Type': 'application/json' };
+  if (foto && arquivoFoto) {
+    body = new FormData();
+    for (const [k, v] of Object.entries(dados)) if (k !== 'photo') body.set(k, String(v));
+    body.set('photo', arquivoFoto, 'anuncio.jpg');
+    headers = {};
+  }
   let r;
-  try { r = await requisitar(`https://api.telegram.org/bot${token}/sendMessage`, {
+  try { r = await requisitar(`https://api.telegram.org/bot${token}/${foto ? 'sendPhoto' : 'sendMessage'}`, {
     method: 'POST', redirect: 'error', signal: AbortSignal.timeout(20000),
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ chat_id: chat, text: texto, disable_notification: false,
-      link_preview_options: { is_disabled: true }, allow_paid_broadcast: false }),
+    headers, body,
   }); } catch { throw new Error('Telegram: resultado de envio incerto; verificar canal antes de reenviar'); }
   let d; try { d = await r.json(); } catch { throw new Error('Telegram: resposta incerta; verificar canal'); }
   if (!r.ok || d.ok !== true) {
+    // Só falha explícita de mídia autoriza fallback; timeout nunca repete envio.
+    if (foto && d.ok === false && d.error_code === 400 && /IMAGE|PHOTO|HTTP[ _]URL|WEBPAGE|file.*(fetch|download)|wrong.*file/i.test(d.description ?? '')) {
+      if (!arquivoFoto) {
+        let arquivo;
+        try { arquivo = await baixarFotoOlx(foto, requisitarImagem); } catch { /* CDN indisponível: texto */ }
+        if (arquivo) return enviarTelegram(texto, { env, chatId, imagem, arquivoFoto: arquivo, requisitar, requisitarImagem });
+      }
+      return enviarTelegram(texto, { env, chatId, requisitar });
+    }
     const e = new Error(`Telegram recusou o envio (HTTP ${r.status})`);
     e.recusado = true;
     e.codigo = d.error_code ?? r.status;
@@ -103,7 +138,7 @@ export async function processarAlertas(produto, ofertas, { simular = true, env =
 }
 
 export async function distribuirAlertas(produto, candidatos, { estado, salvar, env = process.env,
-  listar = destinatariosAtivos, parar = pararAssinante, enviar = enviarTelegram,
+  listar = () => destinosTelegram(env), parar = pararAssinante, enviar = enviarTelegram,
   esperar = () => new Promise(r => setTimeout(r, 1100)) }) {
   let enviados = 0;
   for (const chatId of await listar()) {
@@ -118,7 +153,7 @@ export async function distribuirAlertas(produto, candidatos, { estado, salvar, e
       estado[chave] = { status: 'pendente', preco: oferta.preco, em: new Date().toISOString() };
       await salvar();
       try {
-        const messageId = await enviar(mensagemAlerta(produto, oferta, sinal), { env, chatId });
+        const messageId = await enviar(mensagemAlerta(produto, oferta, sinal), { env, chatId, imagem: oferta.imagem });
         estado[chave] = { ...estado[chave], status: 'enviado', messageId };
         await salvar();
         enviados++;
@@ -129,7 +164,7 @@ export async function distribuirAlertas(produto, candidatos, { estado, salvar, e
           if (anterior) estado[chave] = anterior; else delete estado[chave];
           await salvar();
         }
-        if (e.codigo === 403) { await parar(chatId); break; }
+        if (e.codigo === 403 && /^[1-9]\d*$/.test(chatId)) { await parar(chatId); break; }
         throw e;
       }
     }

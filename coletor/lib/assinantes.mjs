@@ -25,7 +25,7 @@ export function duracaoPausa(texto) {
 }
 
 // Recebe somente updates autenticados pelo Telegram. Nunca aceita IDs escritos no texto.
-export function aplicarUpdate(estado, update, agora = Date.now()) {
+export function aplicarUpdate(estado, update, agora = Date.now(), env = process.env) {
   if (!Number.isSafeInteger(update.update_id) || update.update_id < (estado.offset ?? 0)) return null;
   estado.offset = update.update_id + 1;
   estado.assinantes ??= {};
@@ -43,6 +43,12 @@ export function aplicarUpdate(estado, update, agora = Date.now()) {
   const comando = token.toLowerCase().split('@')[0];
   let a = estado.assinantes[chat];
   const responder = text => ({ chat, text });
+  if (env.TELEGRAM_PRIVADOS_ATIVOS === '0') {
+    // Encerra a assinatura antiga do próprio remetente, sem criar novos destinatários.
+    if (a) estado.assinantes[chat] = { status: 'parado', atualizadoEm: agora };
+    return { chat, text: 'Os anúncios do Radar4Gamers agora chegam pelo canal:\nhttps://t.me/Radar4Gamers\n\nEntre no canal e ative as notificações para acompanhar. Não enviamos mais ofertas no privado.\n\nPara dar uma pausa, silencie as notificações do canal. Para parar, saia do canal; para voltar, entre novamente.',
+      reply_markup: { inline_keyboard: [[{ text: 'Abrir canal Radar4Gamers', url: 'https://t.me/Radar4Gamers' }]] } };
+  }
   if (comando === '/ajuda' || comando === '/help') return responder(AJUDA);
   if (comando === '/parar' || comando === '/stop') {
     estado.assinantes[chat] = { status: 'parado', atualizadoEm: agora };

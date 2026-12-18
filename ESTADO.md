@@ -83,6 +83,14 @@ Dados coletados por robô (GitHub Actions 08h10/18h10 BRT, ou PC da loja) e salv
 
 ## Feito
 
+- **Canal Telegram e fotos (18/12/2026)**: substitui o modo privado abaixo. Canal @Radar4Gamers,
+  ID -1005710483779, bot administrador com publicação validada. TELEGRAM_CANAL_ATIVO=1 e
+  TELEGRAM_PRIVADOS_ATIVOS=0 no .env local. Toda conversa privada responde com botão do canal;
+  notificações são controladas por silenciar/sair/entrar no próprio Telegram, sem duplicar ofertas no privado.
+  Foto original da oferta já coletada, sem novas chamadas Apify/Gecko. Recusa explícita da URL OLX
+  permite download direto limitado a 10 MB e upload ao Telegram; falha de mídia cai para texto.
+  Timeout mantém reserva pendente, sem repetir. Legenda longa preserva texto completo sem foto.
+  Monitor de preços continua desligado; listener de comandos ativo, exige PC ligado.
 - **Alerta em reais (18/12/2026)**: pedido atual substitui teto+percentual pela diferença mínima
   de R$ 300 para a RTX 5060. Regra local ativa, modo desconto-reais; nova/usada separadas.
   Referência automática exige 3 dias anteriores válidos. Sem base não dispara; sem cron ativado.
@@ -99,6 +107,9 @@ Dados coletados por robô (GitHub Actions 08h10/18h10 BRT, ou PC da loja) e salv
   Cancelamento só reativa por comando; pausa expira automaticamente. Grupos não entram; bloqueio cancela.
   Cadastro/cursor locais ignorados, deduplicação por pessoa e releitura da assinatura antes de cada envio.
   Listener de comandos separado do monitor pago; sem assinantes ativos não coleta. Sem início automático no Windows.
+- [x] Canal validado e teste com foto original confirmado na mensagem 4: https://t.me/Radar4Gamers/4.
+  Bot privado reiniciado no modo redirecionamento, com menu /start e /ajuda e botão do canal.
+  48 testes passaram, incluindo canal, deduplicação, foto, fallback de mídia e timeout sem repetição.
 - [x] Envio real Telegram confirmado para o único assinante ativo: anúncio OLX RTX 5060 Gigabyte
   R$ 2.800/SP, claramente TESTE de coleta anterior, sem alegação de desconto verificado.
   Regra de diferença absoluta implementada e configurada; 40 testes passam.
@@ -129,7 +140,7 @@ Dados coletados por robô (GitHub Actions 08h10/18h10 BRT, ou PC da loja) e salv
 
 ## Falta / próximos passos
 
-- [ ] **Telegram**: pessoas devem enviar `/start` no privado de `@Radar4Gamers_bot`.
+- [ ] **Telegram**: envio no canal e redirecionamento privado configurados. Pessoas entram no canal @Radar4Gamers.
   RTX 5060 configurada para R$ 300 abaixo da referência; aguardar histórico suficiente ou definir
   referência explícita por condição. Teste de envio confirmado. Monitor contínuo não ativado;
   listener precisa do PC ligado. Pesquisa salva genérica e intervalo de 5h ainda não implementados.

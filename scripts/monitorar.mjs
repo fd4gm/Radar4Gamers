@@ -4,7 +4,7 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { RAIZ, lerJson } from '../coletor/lib/arquivos.mjs';
 import { carregarEnv } from '../coletor/lib/env.mjs';
-import { destinatariosAtivos } from '../coletor/lib/assinantes.mjs';
+import { destinosTelegram } from '../coletor/lib/destinos-telegram.mjs';
 import { regraValida } from '../coletor/lib/alertas.mjs';
 carregarEnv();
 const args = process.argv.slice(2);
@@ -25,9 +25,9 @@ try {
       if (!regraValida(r)) throw new Error(`Regra inválida: ${id}; configure desconto em reais ou teto e percentual`);
     }
     if (!process.env.TELEGRAM_BOT_TOKEN) throw new Error('Configure o token Telegram antes de monitorar');
-    if (!(await destinatariosAtivos()).length) {
-      if (!continuar) throw new Error('Nenhum assinante ativo; nenhuma coleta paga executada');
-      console.log('Sem assinantes ativos; aguardando sem consumir créditos.');
+    if (!(await destinosTelegram()).length) {
+      if (!continuar) throw new Error('Nenhum destinatário ativo; nenhuma coleta paga executada');
+      console.log('Sem destinatários ativos; aguardando sem consumir créditos.');
       await new Promise(r => setTimeout(r, intervalo * 60000));
       continue;
     }
