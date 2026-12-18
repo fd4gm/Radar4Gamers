@@ -4,6 +4,7 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { RAIZ, lerJson } from '../coletor/lib/arquivos.mjs';
 import { carregarEnv } from '../coletor/lib/env.mjs';
+import { destinatariosAtivos } from '../coletor/lib/assinantes.mjs';
 carregarEnv();
 const args = process.argv.slice(2);
 const continuar = args.includes('--continuo');
@@ -22,7 +23,13 @@ try {
       const r = cfg.regras[id];
       if (!Object.values(r.maximo ?? {}).some(v => Number.isFinite(v) && v > 0) || !(r.descontoMinimoPct > 0 && r.descontoMinimoPct < 100)) throw new Error(`Regra inválida: ${id}; configure teto e percentual`);
     }
-    if (!process.env.TELEGRAM_BOT_TOKEN || !process.env.TELEGRAM_CHAT_ID) throw new Error('Configure bot e destino Telegram antes de monitorar');
+    if (!process.env.TELEGRAM_BOT_TOKEN) throw new Error('Configure o token Telegram antes de monitorar');
+    if (!(await destinatariosAtivos()).length) {
+      if (!continuar) throw new Error('Nenhum assinante ativo; nenhuma coleta paga executada');
+      console.log('Sem assinantes ativos; aguardando sem consumir créditos.');
+      await new Promise(r => setTimeout(r, intervalo * 60000));
+      continue;
+    }
     if (!process.env.APIFY_TOKEN) throw new Error('Configure APIFY_TOKEN');
     const limite = Number(process.env.APIFY_MAX_EXECUCOES ?? 3);
     if (produtos.length > limite) throw new Error('Quantidade de produtos supera APIFY_MAX_EXECUCOES; reduza regras ativas');

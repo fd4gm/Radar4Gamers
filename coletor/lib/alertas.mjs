@@ -2,6 +2,7 @@ import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { RAIZ, DADOS, lerJson, hojeSP } from './arquivos.mjs';
+import { destinatariosAtivos, pararAssinante } from './assinantes.mjs';
 
 export function referenciaHistorica(dias, condicao, hoje = hojeSP()) {
   const precos = dias.filter(d => d.d < hoje).slice(-30).map(d => d[condicao]?.min).filter(v => Number.isFinite(v) && v > 0);
@@ -40,10 +41,10 @@ export function mensagemAlerta(produto, oferta, sinal) {
   ].join('\n');
 }
 
-export async function enviarTelegram(texto, { env = process.env, requisitar = (...a) => fetch(...a) } = {}) {
+export async function enviarTelegram(texto, { env = process.env, chatId, requisitar = (...a) => fetch(...a) } = {}) {
   const token = env.TELEGRAM_BOT_TOKEN?.trim();
-  const chat = env.TELEGRAM_CHAT_ID?.trim();
-  if (!token || !chat) throw new Error('Configure TELEGRAM_BOT_TOKEN e TELEGRAM_CHAT_ID');
+  const chat = String(chatId ?? '').trim();
+  if (!token || !/^[1-9]\d*$/.test(chat)) throw new Error('Configure o bot e um destinatário privado inscrito');
   let r;
   try { r = await requisitar(`https://api.telegram.org/bot${token}/sendMessage`, {
     method: 'POST', redirect: 'error', signal: AbortSignal.timeout(20000),
@@ -55,6 +56,7 @@ export async function enviarTelegram(texto, { env = process.env, requisitar = (.
   if (!r.ok || d.ok !== true) {
     const e = new Error(`Telegram recusou o envio (HTTP ${r.status})`);
     e.recusado = true;
+    e.codigo = d.error_code ?? r.status;
     throw e;
   }
   return d.result?.message_id;
@@ -76,35 +78,48 @@ export async function processarAlertas(produto, ofertas, { simular = true, env =
     for (const c of candidatos) console.log('\n[SIMULAÇÃO — não enviado]\n' + mensagemAlerta(produto, c.oferta, c.sinal));
     return { candidatos: candidatos.length, enviados: 0 };
   }
-  if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) throw new Error('Telegram não configurado; nenhum alerta enviado');
+  if (!env.TELEGRAM_BOT_TOKEN) throw new Error('Telegram não configurado; nenhum alerta enviado');
   const arquivo = path.join(RAIZ, '.radar-alertas.json');
   const lock = await fs.open(path.join(RAIZ, '.radar-alertas.lock'), 'wx');
   let enviados = 0;
   try {
     const estado = await lerJson(arquivo, {});
-    const destino = createHash('sha256').update(env.TELEGRAM_CHAT_ID).digest('hex').slice(0, 16);
+    enviados = await distribuirAlertas(produto, candidatos, { estado, salvar: () => gravarEstado(arquivo, estado), env });
+  } finally { await lock.close(); await fs.unlink(path.join(RAIZ, '.radar-alertas.lock')); }
+  return { candidatos: candidatos.length, enviados };
+}
+
+export async function distribuirAlertas(produto, candidatos, { estado, salvar, env = process.env,
+  listar = destinatariosAtivos, parar = pararAssinante, enviar = enviarTelegram,
+  esperar = () => new Promise(r => setTimeout(r, 1100)) }) {
+  let enviados = 0;
+  for (const chatId of await listar()) {
+    let enviadosPessoa = 0;
+    const destino = createHash('sha256').update(chatId).digest('hex').slice(0, 16);
     for (const { oferta, sinal } of candidatos) {
-      if (enviados >= 5) break;
+      if (enviadosPessoa >= 5 || !(await listar()).includes(chatId)) break;
       const chave = `${destino}:${produto.id}:${oferta.id}`;
       const anterior = estado[chave];
       if (!deveNotificar(anterior, oferta.preco)) continue;
       // Reserva antes do POST: timeout não provoca spam em nova rodada.
       estado[chave] = { status: 'pendente', preco: oferta.preco, em: new Date().toISOString() };
-      await gravarEstado(arquivo, estado);
+      await salvar();
       try {
-        const messageId = await enviarTelegram(mensagemAlerta(produto, oferta, sinal), { env });
+        const messageId = await enviar(mensagemAlerta(produto, oferta, sinal), { env, chatId });
         estado[chave] = { ...estado[chave], status: 'enviado', messageId };
-        await gravarEstado(arquivo, estado);
+        await salvar();
         enviados++;
-        await new Promise(r => setTimeout(r, 1100));
+        enviadosPessoa++;
+        await esperar();
       } catch (e) {
         if (e.recusado) {
           if (anterior) estado[chave] = anterior; else delete estado[chave];
-          await gravarEstado(arquivo, estado);
+          await salvar();
         }
+        if (e.codigo === 403) { await parar(chatId); break; }
         throw e;
       }
     }
-  } finally { await lock.close(); await fs.unlink(path.join(RAIZ, '.radar-alertas.lock')); }
-  return { candidatos: candidatos.length, enviados };
+  }
+  return enviados;
 }

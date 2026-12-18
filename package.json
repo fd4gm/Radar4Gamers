@@ -12,6 +12,7 @@
     "alertas:simular": "node coletor/alertar.mjs",
     "alertas:enviar": "node coletor/alertar.mjs --enviar",
     "monitorar": "node scripts/monitorar.mjs",
+    "telegram:bot": "node scripts/telegram-bot.mjs",
     "coletar:teste": "node coletor/coletar.mjs --limite 3 --sem-salvar",
     "coletar:produto": "node coletor/coletar.mjs --produto",
     "ml:autorizar": "node coletor/ml-autorizar.mjs",

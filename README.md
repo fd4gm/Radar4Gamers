@@ -61,7 +61,7 @@ O fluxo n8n/Shopify anexado foi usado só como referência, sem modificar a loja
 
 #### Segredos e orçamento
 
-- `APIFY_TOKEN`, `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID` ficam somente no `.env` local.
+- `APIFY_TOKEN` e `TELEGRAM_BOT_TOKEN` ficam somente no `.env` local. Não é necessário configurar canal.
 - `ApifyApi.txt`, arquivos Telegram, regras locais e estados de orçamento/envio são ignorados pelo Git.
 - Apify só roda com `--apify`; não é acionado pelo cron atual. Não usa a rede da loja para acessar OLX/Pichau/Terabyte.
 - Padrão: 20 resultados, 120 segundos, US$ 0,15 por Actor, 3 Actors por processo e reserva mensal local de US$ 4.
@@ -93,15 +93,31 @@ Edite `alertas.local.json`, a partir de `alertas.exemplo.json`. Nenhuma regra ve
 Somente ofertas verificadas nos últimos 15 minutos e com condição informada são candidatas.
 SP aparece primeiro; ofertas de outros estados não são excluídas. Mensagem inclui produto, preço, condição,
 referência/desconto, teto, loja, cidade/UF, entrega/frete e URL. Confirme frete para seu CEP e estado com o vendedor.
-No máximo 5 envios por produto/rodada; mesmo anúncio só volta a avisar com queda superior a 2% sobre o último envio.
+No máximo 5 envios por pessoa/produto/rodada; mesmo anúncio só volta a avisar com queda superior a 2% sobre o último envio.
 Timeout de Telegram fica pendente para conferência manual, evitando duplicar uma mensagem possivelmente entregue.
 
 #### Ativar o Telegram
 
 1. Crie o bot pelo [BotFather](https://t.me/BotFather) (`/newbot`) e salve o token no `.env` como `TELEGRAM_BOT_TOKEN`.
-2. Adicione o bot ao canal como administrador com permissão para postar.
-3. Preencha `TELEGRAM_CHAT_ID` com `@nome_do_canal` (público) ou ID numérico do canal/grupo (privado).
+2. Execute `npm run telegram:bot -- --configurar` no PC para configurar o menu e atender mensagens privadas.
+3. Cada pessoa abre [@Radar4Gamers_bot](https://t.me/Radar4Gamers_bot) e envia `/start` (ou uma primeira mensagem de texto). Não é necessário adicionar ao canal.
 4. Defina os preços e ative a regra local. Primeiro simule; para envio real, acrescente `--notificar` à coleta.
+
+| Comando | Resultado |
+|---|---|
+| `/start` | Inscrever-se para receber links no privado |
+| `/pausar 2h` | Pausar por 2 horas; aceita `30m`, `7d`, de 1 minuto a 90 dias |
+| `/pausar` | Pausar por 24 horas |
+| `/parar` | Cancelar sem retorno automático |
+| `/voltar` | Reativar a assinatura ou encerrar a pausa |
+| `/status` | Consultar a própria assinatura |
+| `/ajuda` | Mostrar os comandos |
+
+A pausa expirada permite receber as próximas oportunidades, sem reenviar ofertas antigas. Mensagens comuns
+não reativam quem cancelou. Grupos e bots não são inscritos. Bloquear o bot cancela os alertas.
+Cadastro e cursor de leitura ficam em `.telegram-assinantes.json`, ignorado pelo Git junto com logs e locks.
+Não publique esse arquivo: ele contém IDs privados. O bot não armazena nomes nem textos das conversas.
+Somente um processo `telegram:bot` pode rodar; webhook existente não é removido automaticamente.
 
 ```powershell
 node coletor/alertar.mjs
@@ -116,7 +132,10 @@ O alerta chega após a coleta detectar o anúncio, não instantaneamente após e
 O monitor para em falha da coleta, erro de envio ou orçamento insuficiente. Ctrl+C encerra; se ficar um
 `.radar-monitor.lock` após interrupção, confirme que não há processo ativo antes de removê-lo.
 O monitor local salva dados, mas não faz push automático do site. Nenhum monitor contínuo foi ativado.
-Telegram funciona com o Radar fechado; os alertas de favoritos do navegador são separados e continuam locais.
+O atendimento dos comandos e o monitor de preços são processos separados: ambos precisam do PC ligado.
+O bot sozinho não consome créditos de coleta. Sem assinantes ativos o monitor não faz buscas pagas.
+O Radar pode ficar fechado; os alertas de favoritos do navegador são separados e continuam locais.
+Após reiniciar o PC, execute novamente `npm run telegram:bot`; não foi instalado início automático.
 
 Referências: [execuções e limites Apify](https://docs.apify.com/api/v2/actors-runs-post),
 [Actor OLX](https://apify.com/bgfc97/olx-brasil-scraper),

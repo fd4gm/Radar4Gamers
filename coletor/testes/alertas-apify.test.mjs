@@ -41,12 +41,12 @@ test('deduplicação bloqueia mesmo preço, aumento, pequena queda e envio incer
 
 test('Telegram não usa broadcast pago, não imprime token e não repete POST', async () => {
   let n = 0;
-  await assert.rejects(enviarTelegram('teste', { env: { TELEGRAM_BOT_TOKEN: 'segredo', TELEGRAM_CHAT_ID: '@canal' },
+  await assert.rejects(enviarTelegram('teste', { env: { TELEGRAM_BOT_TOKEN: 'segredo' }, chatId: '123',
     requisitar: async (url, opts) => {
       n++; const body = JSON.parse(opts.body);
       assert.equal(body.allow_paid_broadcast, false);
       assert.equal(body.disable_notification, false);
-      assert.equal(body.chat_id, '@canal');
+      assert.equal(body.chat_id, '123');
       throw new Error(url);
     } }), e => !e.message.includes('segredo') && /incerto/.test(e.message));
   assert.equal(n, 1);

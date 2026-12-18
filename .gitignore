@@ -8,6 +8,7 @@ alertas.local.json
 .radar-alertas.json
 .radar-alertas.lock
 .radar-monitor.lock
+.telegram-*
 .apify-orcamento.json
 .apify-orcamento.lock
 .apify-orcamento.json.tmp

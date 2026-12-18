@@ -83,6 +83,13 @@ Dados coletados por robô (GitHub Actions 08h10/18h10 BRT, ou PC da loja) e salv
 
 ## Feito
 
+- **Telegram privado (18/12/2026)**: substitui o canal por assinantes individuais de `@Radar4Gamers_bot`.
+  `/start` ou primeira mensagem inscreve; `/pausar 2h` (padrão 24h), `/parar`, `/voltar`, `/status`, `/ajuda`.
+  Cancelamento só reativa por comando; pausa expira automaticamente. Grupos não entram; bloqueio cancela.
+  Cadastro/cursor locais ignorados, deduplicação por pessoa e releitura da assinatura antes de cada envio.
+  Listener de comandos separado do monitor pago; sem assinantes ativos não coleta. Sem início automático no Windows.
+- [x] Bot privado implementado e menu/descrição configurados na API real; listener local iniciado em 18/12/2026.
+  33 testes passam, incluindo pausas, cancelamento, isolamento de destinatário, persistência e bloqueios.
 - [x] Apify integrado: OLX/SP retornou 20 registros (19 normalizáveis), 9 ofertas exatas RTX 5060 após revisão,
   a partir de R$ 2.800 usada. Removida RTX 4070 que citava 5060 como troca; histórico/índice corrigidos.
 - [x] Alertas Telegram: dados frescos, teto+desconto, condição, localização, frete explícito, deduplicação,
@@ -101,8 +108,9 @@ Dados coletados por robô (GitHub Actions 08h10/18h10 BRT, ou PC da loja) e salv
 
 ## Falta / próximos passos
 
-- [ ] **Telegram**: usuário fornecer bot/destino via `.env` e limites RTX 5060 nova/usada + percentual.
-  Regras em `alertas.local.json`, ainda desativadas. Validar envio real antes de rodar monitor contínuo.
+- [ ] **Telegram**: pessoas devem enviar `/start` no privado de `@Radar4Gamers_bot`.
+  Faltam limites RTX 5060 nova/usada + percentual; `alertas.local.json` continua desativado.
+  Validar alerta real depois de definir regras. Monitor pago contínuo não ativado; listener precisa do PC ligado.
 - [ ] **Apify nacional/lojas**: OLX Brasil falhou (erro operacional HTTP 0); SP funciona.
   Pichau retornou preços truncados e foi rejeitada; Terabyte sem resultados. Não promover como fontes validadas.
   Rever Actors antes de ampliar gasto/ativar monitor. Nenhuma alteração em preços Shopify.
