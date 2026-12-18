@@ -37,6 +37,15 @@ Dados coletados por robô (GitHub Actions 08h10/18h10 BRT, ou PC da loja) e salv
 
 ## Decisões
 
+- **Apify/Telegram (18/12/2026)**: `--apify` seleciona Actors remotos (OLX substitui Gecko somente nessa rodada).
+  Teto remoto US$ 0,15/run, até 20 itens, 3 runs/processo; reserva mensal local conservadora US$ 4 em arquivo ignorado.
+  `APIFY_OLX_UF=BR` é cobertura desejada; SP validada, nacional falhou nas duas formas testadas.
+  Alertas combinam teto E desconto, separados novo/usado; SP prioritário, sem excluir outros estados.
+  Sem preço-base definido, exige pelo menos 3 dias anteriores de mínimos por condição. Nenhum limiar inventado/ativado.
+  Telegram exige configuração local, regra ativa e `--notificar`; monitor contínuo não foi ativado.
+- **Preferência de compra OLX**: SP tem prioridade, mas a 4Gamers compra do Brasil todo,
+  especialmente anúncios com frete grátis. SP é o recorte inicial de validação, não restrição comercial.
+  `olxDeliveryEnabled` confirma entrega disponível, não frete grátis; não inferir gratuidade desse campo.
 - **GeckoAPI (17/12/2026, substitui a coleta OLX direta abaixo)**: `olx.pesquisar` agora usa somente
   `coletor/fontes/gecko-olx.mjs`. Ativação explícita por `--gecko`, `GECKO_API_KEY` no `.env` ignorado,
   `GECKO_MAX_CHAMADAS=1` por processo por padrão. Uma página por busca estadual (`GECKO_OLX_UF=SP`
@@ -74,6 +83,11 @@ Dados coletados por robô (GitHub Actions 08h10/18h10 BRT, ou PC da loja) e salv
 
 ## Feito
 
+- [x] Apify integrado: OLX/SP retornou 20 registros (19 normalizáveis), 9 ofertas exatas RTX 5060 após revisão,
+  a partir de R$ 2.800 usada. Removida RTX 4070 que citava 5060 como troca; histórico/índice corrigidos.
+- [x] Alertas Telegram: dados frescos, teto+desconto, condição, localização, frete explícito, deduplicação,
+  envio incerto sem retry, simulação e runner local com controle de orçamento. 28 testes passam; envio real pendente.
+- [x] Apify token local protegido; Shopify/n8n intactos. Testes custaram aproximadamente US$ 0,09 (custo consolidado parcial).
 - [x] Integração OLX/GeckoAPI e proteções de consumo; 20 testes passando (5 novos, sem rede/créditos).
 - [x] Coleta real GeckoAPI estadual SP validada: 36 anúncios retornados, 10 ofertas RTX 4060 aceitas
   e salvas com histórico/índice. Menor preço OLX: R$ 2.400 usada. Busca `placa de video 4060`.
@@ -87,6 +101,11 @@ Dados coletados por robô (GitHub Actions 08h10/18h10 BRT, ou PC da loja) e salv
 
 ## Falta / próximos passos
 
+- [ ] **Telegram**: usuário fornecer bot/destino via `.env` e limites RTX 5060 nova/usada + percentual.
+  Regras em `alertas.local.json`, ainda desativadas. Validar envio real antes de rodar monitor contínuo.
+- [ ] **Apify nacional/lojas**: OLX Brasil falhou (erro operacional HTTP 0); SP funciona.
+  Pichau retornou preços truncados e foi rejeitada; Terabyte sem resultados. Não promover como fontes validadas.
+  Rever Actors antes de ampliar gasto/ativar monitor. Nenhuma alteração em preços Shopify.
 - [ ] **GeckoAPI**: usuário avaliar as 10 ofertas salvas antes de contratar plano ou ampliar coletas.
   Chave somente local no `.env`; `GeckoApi.txt` ignorado. Cron continua sem `--gecko`.
   Renovar manualmente: `node coletor/coletar.mjs --fonte olx --produto rtx-4060 --limite 1 --gecko`.

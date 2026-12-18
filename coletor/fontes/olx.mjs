@@ -1,5 +1,6 @@
 // OLX: consultas somente pela GeckoAPI. Parsers antigos mantidos para fixtures históricas.
 import { pesquisar as pesquisarGecko } from './gecko-olx.mjs';
+import { pesquisarApify } from './apify.mjs';
 import { lerPreco } from '../lib/texto.mjs';
 
 export const id = 'olx';
@@ -90,5 +91,6 @@ export function normalizarAnuncio(a) {
 
 /** Busca via GeckoAPI com ativação explícita. Não acessa a OLX diretamente. */
 export async function pesquisar(termo, opcoes = {}) {
+  if (opcoes.apify) return pesquisarApify('olx', termo, opcoes);
   return pesquisarGecko(termo, opcoes);
 }

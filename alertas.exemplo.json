@@ -1,0 +1,11 @@
+{
+  "regras": {
+    "rtx-5060": {
+      "ativo": false,
+      "maximo": { "novo": null, "usado": null },
+      "descontoMinimoPct": 8,
+      "referencia": { "novo": null, "usado": null },
+      "somenteFreteGratis": false
+    }
+  }
+}

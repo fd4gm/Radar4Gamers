@@ -9,8 +9,9 @@ import * as patoloco from './patoloco.mjs';
 import * as aliexpress from './aliexpress.mjs';
 import * as shopee from './shopee.mjs';
 import { carregarFeeds } from './feeds.mjs';
+import { pichau, terabyte } from './apify.mjs';
 
-export const FONTES_FIXAS = [olx, mercadolivre, kabum, patoloco, aliexpress, shopee];
+export const FONTES_FIXAS = [olx, mercadolivre, kabum, patoloco, aliexpress, shopee, pichau, terabyte];
 
 export async function listarFontes() {
   return [...FONTES_FIXAS, ...(await carregarFeeds())];

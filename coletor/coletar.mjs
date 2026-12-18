@@ -10,6 +10,7 @@ import { removerForaDaCurva } from './lib/estatisticas.mjs';
 import { DADOS, lerJson, salvarJson, hojeSP } from './lib/arquivos.mjs';
 import { gerarIndice, estatisticasDoDia } from './lib/indice.mjs';
 import { carregarEnv } from './lib/env.mjs';
+import { processarAlertas } from './lib/alertas.mjs';
 
 carregarEnv();
 
@@ -29,6 +30,9 @@ const PREFIXOS_FORA = ['pc gamer', 'computador', 'kit upgrade', 'notebook', 'cpu
 
 export function ofertaCasa(oferta, produto, categoria) {
   const t = normalizar(oferta.titulo);
+  const modelo = produto.id?.match(/^(rtx|gtx|rx)-(\d{3,4})(?:-|$)/);
+  const anunciado = t.match(/\b(rtx|gtx|rx)\s*(\d{3,4})\b/);
+  if (modelo && anunciado && (modelo[1] !== anunciado[1] || modelo[2] !== anunciado[2])) return false;
   if (PREFIXOS_FORA.some((p) => t.startsWith(p))) return false;
   const regras = { ...produto, excluir: [...(categoria?.excluir ?? []), ...(produto.excluir ?? [])] };
   if (!anuncioCasa(oferta.titulo, regras)) return false;
@@ -47,7 +51,7 @@ async function coletarProduto(produto, categoria, status) {
 
   const porFonte = await Promise.all(ativas.map(async (f) => {
     try {
-      const brutos = await f.pesquisar(termo(f), { gecko: Boolean(opt('gecko')) });
+      const brutos = await f.pesquisar(termo(f), { gecko: Boolean(opt('gecko')), apify: Boolean(opt('apify')) });
       const ok = brutos.filter((o) => ofertaCasa(o, produto, categoria));
       status[f.id].estado = 'ok';
       status[f.id].consultas++;
@@ -55,7 +59,7 @@ async function coletarProduto(produto, categoria, status) {
       return { fonte: f.id, ok: true, ofertas: ok, brutos: brutos.length };
     } catch (e) {
       if (e instanceof Bloqueado) {
-        const desligado = /sem chaves|sem token|GeckoAPI desligada/.test(e.message);
+        const desligado = /sem chaves|sem token|GeckoAPI desligada|Apify desligado/.test(e.message);
         status[f.id].estado = desligado ? 'desligado' : 'bloqueado';
         status[f.id].detalhe = desligado ? `${f.nome}: ${e.detalhe}` : e.message;
       } else {
@@ -93,6 +97,7 @@ async function coletarProduto(produto, categoria, status) {
       ...o,
       primeiroVisto: ant?.primeiroVisto ?? hoje,
       vistoEm: hoje,
+      verificadoEm: new Date().toISOString(),
       precoVisto: ant && ant.preco !== o.preco ? ant.preco : (ant?.precoVisto ?? null),
       ativo: true,
     };
@@ -115,9 +120,16 @@ async function coletarProduto(produto, categoria, status) {
   if (registro) hist.dias.push(registro);
   hist.dias.sort((a, b) => a.d.localeCompare(b.d));
   await salvarJson(arqHist, hist, { compacto: true });
+  if (opt('notificar') || opt('simular-alertas')) {
+    try {
+      const resultado = await processarAlertas(produto, atuais.filter(o => idsAgora.has(o.id)), { simular: !opt('notificar') });
+      console.log(`  Alertas: ${resultado.candidatos} candidatos, ${resultado.enviados} enviados`);
+    } catch (e) { console.error(`  Alertas não concluídos: ${e.message}`); process.exitCode = 1; }
+  }
 }
 
 async function main() {
+  if (opt('apify') && opt('gecko')) throw new Error('Escolha somente --apify ou --gecko por execução');
   FONTES = await listarFontes();
   const catalogo = await lerJson(path.join(DADOS, 'catalogo.json'));
   if (!catalogo) throw new Error('web/data/catalogo.json não encontrado');
@@ -154,6 +166,7 @@ async function main() {
     if (s.estado === 'pendente') s.estado = 'erro';
     if (s.estado === 'ok') s.ultimaColetaOk = new Date().toISOString();
   }
+  if ((opt('apify') || opt('gecko')) && !Object.values(status).some(s => s.consultas > 0)) process.exitCode = 1;
 
   console.log('\nFontes:');
   for (const [id, s] of Object.entries(status)) {

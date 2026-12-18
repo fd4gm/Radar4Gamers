@@ -1,6 +1,17 @@
 node_modules/
 .env
 GeckoApi.txt
+ApifyApi.txt
+*Telegram*.txt
+*telegram*.txt
+alertas.local.json
+.radar-alertas.json
+.radar-alertas.lock
+.radar-monitor.lock
+.apify-orcamento.json
+.apify-orcamento.lock
+.apify-orcamento.json.tmp
+.radar-alertas.json.tmp
 .ml-refresh-token
 feeds.local.json
 *.log

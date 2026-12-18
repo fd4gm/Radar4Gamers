@@ -52,6 +52,78 @@ e mostra onde está mais barato e se o preço de hoje está bom.</p>
 > A coleta OLX chama somente a GeckoAPI, que é um serviço terceiro, não a API oficial da OLX.
 > Não há navegador local nem acesso direto à OLX como alternativa. As outras fontes permanecem inalteradas.
 
+### Apify e alertas Telegram
+
+**Estado em 18/12/2026:** OLX/SP validada com 9 ofertas exatas de RTX 5060; consulta nacional falhou.
+Pichau retornou preços truncados (ex.: 3,50 para uma GPU), descartados; Terabyte retornou vazio.
+Esses Actors são de terceiros: não confundir execução `SUCCEEDED` com coleta válida.
+O fluxo n8n/Shopify anexado foi usado só como referência, sem modificar a loja.
+
+#### Segredos e orçamento
+
+- `APIFY_TOKEN`, `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID` ficam somente no `.env` local.
+- `ApifyApi.txt`, arquivos Telegram, regras locais e estados de orçamento/envio são ignorados pelo Git.
+- Apify só roda com `--apify`; não é acionado pelo cron atual. Não usa a rede da loja para acessar OLX/Pichau/Terabyte.
+- Padrão: 20 resultados, 120 segundos, US$ 0,15 por Actor, 3 Actors por processo e reserva mensal local de US$ 4.
+- O teto é enviado ao Apify como `maxTotalChargeUsd`. O controle local reserva o teto **antes** da chamada,
+  inclusive se falhar; é conservador, não representa o saldo real da conta. Não apague o arquivo para liberar gastos.
+- O orçamento é deste checkout. Outras máquinas, execuções no console e cobranças externas não entram nele.
+- O custo informado ao concluir um run pode ser provisório. Consulte Runs no Apify para custo consolidado.
+
+`APIFY_OLX_UF=BR` prepara a busca nacional; `SP` restringe ao estado. Brasil é o objetivo; SP é prioridade,
+não exclusividade. Nacional permanece sem validação: as duas formas testadas retornaram erro operacional.
+Não há fallback silencioso para SP nem repetição automática de Actor.
+
+```powershell
+# Teste manual de uma fonte/produto; salva dados e pode consumir crédito
+node coletor/coletar.mjs --fonte olx --produto rtx-5060 --limite 1 --apify
+```
+
+#### Regras de oportunidade
+
+Edite `alertas.local.json`, a partir de `alertas.exemplo.json`. Nenhuma regra vem ativa:
+
+- `maximo.novo` / `maximo.usado`: tetos em reais, separados por condição.
+- `descontoMinimoPct`: desconto mínimo exigido **junto** com o teto (AND).
+- `referencia.novo` / `referencia.usado`: preço-base definido por vocês; `null` usa a média dos mínimos
+  dos últimos 30 dias anteriores, exigindo pelo menos 3 dias. Sem referência confiável, não envia.
+- `somenteFreteGratis`: exige confirmação explícita se `true`. Entrega OLX não significa frete grátis.
+- `ativo`: só altere para `true` após definir os valores. O exemplo de R$ 3.600/R$ 3.285 não foi ativado como regra.
+
+Somente ofertas verificadas nos últimos 15 minutos e com condição informada são candidatas.
+SP aparece primeiro; ofertas de outros estados não são excluídas. Mensagem inclui produto, preço, condição,
+referência/desconto, teto, loja, cidade/UF, entrega/frete e URL. Confirme frete para seu CEP e estado com o vendedor.
+No máximo 5 envios por produto/rodada; mesmo anúncio só volta a avisar com queda superior a 2% sobre o último envio.
+Timeout de Telegram fica pendente para conferência manual, evitando duplicar uma mensagem possivelmente entregue.
+
+#### Ativar o Telegram
+
+1. Crie o bot pelo [BotFather](https://t.me/BotFather) (`/newbot`) e salve o token no `.env` como `TELEGRAM_BOT_TOKEN`.
+2. Adicione o bot ao canal como administrador com permissão para postar.
+3. Preencha `TELEGRAM_CHAT_ID` com `@nome_do_canal` (público) ou ID numérico do canal/grupo (privado).
+4. Defina os preços e ative a regra local. Primeiro simule; para envio real, acrescente `--notificar` à coleta.
+
+```powershell
+node coletor/alertar.mjs
+node coletor/coletar.mjs --fonte olx --produto rtx-5060 --apify --notificar
+# Uma rodada monitorada, sem instalar agendamento
+npm run monitorar
+# Opcional, só depois de validar custos e destino; exige PC ligado
+npm run monitorar -- --continuo --intervalo-min 30
+```
+
+O alerta chega após a coleta detectar o anúncio, não instantaneamente após ele ser publicado na OLX.
+O monitor para em falha da coleta, erro de envio ou orçamento insuficiente. Ctrl+C encerra; se ficar um
+`.radar-monitor.lock` após interrupção, confirme que não há processo ativo antes de removê-lo.
+O monitor local salva dados, mas não faz push automático do site. Nenhum monitor contínuo foi ativado.
+Telegram funciona com o Radar fechado; os alertas de favoritos do navegador são separados e continuam locais.
+
+Referências: [execuções e limites Apify](https://docs.apify.com/api/v2/actors-runs-post),
+[Actor OLX](https://apify.com/bgfc97/olx-brasil-scraper),
+[Actor Pichau](https://apify.com/latinamericadata/pichau-brasil),
+[Actor Terabyte](https://apify.com/dadhalfdev/terabyte-shop-scraper),
+[Telegram sendMessage](https://core.telegram.org/bots/api#sendmessage).
+
 ### Teste OLX com GeckoAPI
 
 1. Preencha `GECKO_API_KEY` no arquivo local `.env` (ignorado pelo Git). Nunca coloque a chave em `web/`.
