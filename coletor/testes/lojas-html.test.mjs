@@ -19,6 +19,16 @@ test('Terabyte lê o layout novo de busca e exige estoque explícito', () => {
   assert.equal(o.id, '36248');
   assert.deepEqual(extrairLojasHtml('terabyte', fixture.terabyte.replace('data-tss-estoque="1"', 'data-tss-estoque="0"')), []);
 });
+
+test('Pichau HTML remoto usa links relativos e preço en-US sem truncar milhares', () => {
+  const html = fixture.pichau.replace('href="https://www.pichau.com.br/', 'href="/')
+    .replace('3.599,99', '3,599.99');
+  const [o] = extrairLojasHtml('pichau', html);
+  assert.equal(o.price, 3599.99);
+  assert.match(o.url, /^https:\/\/www\.pichau\.com\.br\//);
+  assert.deepEqual(extrairLojasHtml('pichau', html.replace('3,599.99', '3.5')), []);
+  assert.deepEqual(extrairLojasHtml('pichau', html.replace('href="/', 'href="https://outro.example/')), []);
+});
 test('página bloqueada não significa catálogo vazio; limites não seguem links', () => {
   assert.throws(() => extrairLojasHtml('pichau', '<title>Site em Manutenção</title>'), /sem cards/);
   const input = entradaLojasHtml('pichau', 'rtx 5060');

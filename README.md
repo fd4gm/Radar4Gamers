@@ -59,13 +59,14 @@ válidas, em 9 UFs), mas a repetição bloqueou: ainda é instável. Dados váli
 Terabyte funciona pela categoria de GPUs, amostra de 20 produtos por rodada, com cache entre
 modelos para não cobrar repetidamente a mesma página. Foram salvas 12 ofertas em 6 modelos;
 a amostra não incluiu RTX 5060 comum. Busca textual do Actor continua vazia.
-Pichau ainda não está habilitada como fonte confiável: o Actor arredonda/trunca preços.
+Pichau validada após aprovação: 10 ofertas RTX 5060 salvas, desde R$ 3.499,99 PIX.
+O leitor próprio substitui o Actor que truncava preços e é usado por padrão com `--apify`.
 
 O leitor próprio em `coletor/fontes/lojas-html.mjs` interpreta PIX diretamente do HTML da Pichau
-e do layout novo da Terabyte. Testado com trechos reais (Pichau R$ 3.599,99 e Terabyte R$ 3.862,99),
-**não validado remotamente**: a Apify recusou `apify/cheerio-scraper` por falta de aprovação
-de permissões da conta. A aprovação é feita no [console do Actor](https://console.apify.com/actors/YrQuEkowkNCLdk4j2?approvePermissions=true).
-Após aprovar, teste uma rodada isolada (não ative monitor antes de conferir resultado):
+e do layout novo da Terabyte. Pichau validada remotamente com `apify/cheerio-scraper` + UNBLOCKER;
+o HTML original usa links relativos e valores como `3,599.99`, enquanto o navegador mostra `3.599,99`.
+Ambos são interpretados sem truncar centavos. A permissão do Actor já foi aprovada nesta conta.
+A rota HTML da Terabyte ainda é experimental. Para testar:
 
 ```powershell
 $env:APIFY_LOJAS_HTML='1'
@@ -76,7 +77,7 @@ Remove-Item Env:APIFY_LOJAS_HTML
 Cada consulta HTML lê somente uma página, sem seguir links nem repetir requisições. Selo regional
 de frete é mantido como observação, não como garantia de entrega grátis em todo o Brasil.
 
-**Estado em 18/12/2026:** OLX/SP validada com 9 ofertas exatas de RTX 5060; consulta nacional falhou.
+**Diagnóstico inicial, superado pelos ajustes acima:** OLX/SP validada com 9 ofertas exatas de RTX 5060; consulta nacional falhou.
 Pichau retornou preços truncados (ex.: 3,50 para uma GPU), descartados; Terabyte retornou vazio.
 Esses Actors são de terceiros: não confundir execução `SUCCEEDED` com coleta válida.
 O fluxo n8n/Shopify anexado foi usado só como referência, sem modificar a loja.

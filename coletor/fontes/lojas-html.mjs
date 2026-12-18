@@ -5,7 +5,11 @@ const texto = s => String(s ?? '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;|&#16
 const atributo = (s, nome) => s.match(new RegExp(`\\b${nome}="([^"]*)"`, 'i'))?.[1];
 function precoClasse(card, classe) {
   const trecho = card.match(new RegExp(`<div[^>]+class="[^"]*${classe}[^"]*"[^>]*>([\\s\\S]*?)</div>`, 'i'))?.[1];
-  return lerPreco(texto(trecho).match(/R\$\s*[\d.]+,\d{2}/)?.[0]);
+  const valor = texto(trecho).match(/R\$\s*([\d.,]+)/)?.[1];
+  if (!valor) return null;
+  if (/^(?:\d{1,3}(?:\.\d{3})+|\d+),\d{2}$/.test(valor)) return lerPreco(valor);
+  if (/^(?:\d{1,3}(?:,\d{3})+|\d+)\.\d{2}$/.test(valor)) return Number(valor.replaceAll(',', ''));
+  return null;
 }
 
 // Valores originais da página, nunca reconstruídos a partir de parcelas ou números truncados.
@@ -19,7 +23,9 @@ export function extrairLojasHtml(fonte, html) {
   return cards.flatMap(card => {
     if (/esgotado|indispon[ií]vel|avise.me|data-tss-estoque="0"/i.test(texto(card) + card.match(/data-tss-estoque="[01]"/)?.[0])) return [];
     const tag = fonte === 'pichau' ? card.match(/^<a[^>]+>/)?.[0] : card.match(/<a\b[^>]*class="product-item__name"[^>]*>/)?.[0];
-    let url; try { url = new URL(atributo(tag ?? '', 'href')); } catch { return []; }
+    const href = atributo(tag ?? '', 'href');
+    if (!href) return [];
+    let url; try { url = new URL(href, `https://${dominio}`); } catch { return []; }
     if (url.protocol !== 'https:' || url.hostname !== dominio) return [];
     const titulo = texto(card.match(/<h2[^>]*>([\s\S]*?)<\/h2>/)?.[1]);
     const preco = precoClasse(card, fonte === 'pichau' ? '-price_vista' : 'product-item__new-price');
@@ -37,12 +43,13 @@ export function extrairLojasHtml(fonte, html) {
 }
 
 export function entradaLojasHtml(fonte, termo) {
+  if (fonte === 'pichau' && /^(rtx|gtx|rx)\s*\d/i.test(termo)) termo = `placa de video ${termo}`;
   const url = fonte === 'pichau' ? `https://www.pichau.com.br/search?q=${encodeURIComponent(termo)}`
     : fonte === 'terabyte' ? `https://www.terabyteshop.com.br/busca?str=${encodeURIComponent(termo)}` : null;
   if (!url) throw new Error('Loja HTML desconhecida');
   return { startUrls: [{ url }], linkSelector: '', maxPagesPerCrawl: 1, maxResultsPerCrawl: 1,
     maxConcurrency: 1, maxRequestRetries: 0, pageLoadTimeoutSecs: 60,
-    proxyConfiguration: { useApifyProxy: true, apifyProxyGroups: ['RESIDENTIAL'], apifyProxyCountry: 'BR' },
+    proxyConfiguration: { useApifyProxy: true, apifyProxyGroups: ['UNBLOCKER'] }, ignoreSslErrors: true,
     pageFunction: 'async function pageFunction({ request, body }) { return { url: request.url, html: body }; }' };
 }
 

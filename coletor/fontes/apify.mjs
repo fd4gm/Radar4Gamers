@@ -64,7 +64,7 @@ const paginasDaRodada = new Map();
 export async function pesquisarApify(fonte, termo, { apify = false, categoria } = {}) {
   if (!apify) throw new Bloqueado(fonte, 'Apify desligado; use --apify');
   try {
-    if (fonte !== 'olx' && process.env.APIFY_LOJAS_HTML === '1') {
+    if (fonte === 'pichau' || (fonte === 'terabyte' && process.env.APIFY_LOJAS_HTML === '1')) {
       return (await pesquisarLojasHtml(fonte, termo)).map(a => normalizarApify(fonte, a)).filter(Boolean);
     }
     const entrada = entradaApify(fonte, termo, process.env.APIFY_OLX_UF ?? 'BR', categoria);

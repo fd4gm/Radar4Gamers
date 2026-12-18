@@ -88,13 +88,17 @@ Dados coletados por robô (GitHub Actions 08h10/18h10 BRT, ou PC da loja) e salv
   aceita somente quando o título identifica o modelo GPU correto; Ti continua separado.
   Terabyte usa categoria GPU (20 itens), compartilhada entre modelos da rodada; cobertura parcial,
   sem inferir remoção de estoque por ausência na amostra. Busca textual do Actor não funciona.
-  Leitor HTML próprio preparado para Pichau/Terabyte, opt-in APIFY_LOJAS_HTML=1, mas remoto pendente
-  de aprovação do Actor apify/cheerio-scraper. Não habilitado no env nem em monitor contínuo.
+  Pichau agora usa leitor HTML próprio por padrão com --apify; Actor oficial aprovado pelo usuário.
+  Cheerio + UNBLOCKER validado remotamente. Links relativos e preços en-US do HTML tratados sem truncar.
+  APIFY_LOJAS_HTML=1 afeta somente Terabyte (experimental). Monitor contínuo permanece desligado.
 - **Telegram privado (18/12/2026)**: substitui o canal por assinantes individuais de `@Radar4Gamers_bot`.
   `/start` ou primeira mensagem inscreve; `/pausar 2h` (padrão 24h), `/parar`, `/voltar`, `/status`, `/ajuda`.
   Cancelamento só reativa por comando; pausa expira automaticamente. Grupos não entram; bloqueio cancela.
   Cadastro/cursor locais ignorados, deduplicação por pessoa e releitura da assinatura antes de cada envio.
   Listener de comandos separado do monitor pago; sem assinantes ativos não coleta. Sem início automático no Windows.
+- [x] Pichau validada de ponta a ponta: 10 RTX 5060 salvas, menor R$ 3.499,99 PIX.
+  Duas leituras remotas com UNBLOCKER funcionaram; parser distingue BR/en-US e links relativos.
+  39 testes passam. Sem alertas enviados nem ativação de buscas contínuas.
 - [x] Salvas 11 ofertas nacionais RTX 5060 em 9 UFs (menor R$ 2.600) e 12 Terabyte em 6 modelos.
   Preservadas as datas reais dos lotes e ofertas anteriores. 38 testes passam.
   Leitor HTML verificado com cards reais: Pichau PIX R$ 3.599,99 e Terabyte PIX R$ 3.862,99;
@@ -124,8 +128,7 @@ Dados coletados por robô (GitHub Actions 08h10/18h10 BRT, ou PC da loja) e salv
   Validar alerta real depois de definir regras. Monitor pago contínuo não ativado; listener precisa do PC ligado.
 - [ ] **Apify nacional/lojas**: estabilizar OLX nacional (sucesso seguido de bloqueio).
   Terabyte validada somente por amostra de categoria GPU; busca por modelo ainda não funciona.
-  Pichau: aprovar Actor oficial no painel e validar leitor HTML remoto; permissões completas exigidas
-  pela Apify, não concedidas automaticamente. Alternativas limitadas testadas sem sucesso.
+  Pichau resolvida com Actor oficial aprovado + UNBLOCKER; manter orçamento e conferir mudanças de layout.
   Não executar monitor contínuo destas fontes antes de validar. Nenhuma alteração na Shopify.
 - [ ] **GeckoAPI**: usuário avaliar as 10 ofertas salvas antes de contratar plano ou ampliar coletas.
   Chave somente local no `.env`; `GeckoApi.txt` ignorado. Cron continua sem `--gecko`.
