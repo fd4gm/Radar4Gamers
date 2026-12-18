@@ -38,7 +38,8 @@ export function ofertaCasa(oferta, produto, categoria) {
   if (!anuncioCasa(oferta.titulo, regras)) return false;
   const catFonte = oferta.categoriaFonte ? normalizar(oferta.categoriaFonte) : null;
   const aceitas = categoria?.categoriasFonte?.[oferta.fonte];
-  if (catFonte && aceitas?.length && !aceitas.some((c) => catFonte.includes(normalizar(c)))) return false;
+  const hardwareOlx = oferta.fonte === 'olx' && catFonte === 'pecas de hardware' && modelo && anunciado;
+  if (catFonte && aceitas?.length && !hardwareOlx && !aceitas.some((c) => catFonte.includes(normalizar(c)))) return false;
   if (produto.precoMin && oferta.preco < produto.precoMin) return false;
   if (produto.precoMax && oferta.preco > produto.precoMax) return false;
   return true;
@@ -51,12 +52,13 @@ async function coletarProduto(produto, categoria, status) {
 
   const porFonte = await Promise.all(ativas.map(async (f) => {
     try {
-      const brutos = await f.pesquisar(termo(f), { gecko: Boolean(opt('gecko')), apify: Boolean(opt('apify')) });
+      const brutos = await f.pesquisar(termo(f), { gecko: Boolean(opt('gecko')), apify: Boolean(opt('apify')), categoria: categoria?.id });
       const ok = brutos.filter((o) => ofertaCasa(o, produto, categoria));
       status[f.id].estado = 'ok';
       status[f.id].consultas++;
       status[f.id].anuncios += ok.length;
-      return { fonte: f.id, ok: true, ofertas: ok, brutos: brutos.length };
+      return { fonte: f.id, ok: true, ofertas: ok, brutos: brutos.length,
+        parcial: Boolean(opt('apify')) && f.id === 'terabyte' && process.env.APIFY_LOJAS_HTML !== '1' };
     } catch (e) {
       if (e instanceof Bloqueado) {
         const desligado = /sem chaves|sem token|GeckoAPI desligada|Apify desligado/.test(e.message);
@@ -90,6 +92,7 @@ async function coletarProduto(produto, categoria, status) {
   const okAgora = new Set(porFonte.filter((r) => r.ok).map((r) => r.fonte));
   const falharam = { has: (f) => !okAgora.has(f) }; // inclui fontes puladas/bloqueadas e 'manual'
   const idsAgora = new Set(coletadas.map((o) => o.id));
+  const parciais = new Set(porFonte.filter(r => r.parcial).map(r => r.fonte));
 
   const atuais = coletadas.map((o) => {
     const ant = antPorId.get(o.id);
@@ -105,6 +108,8 @@ async function coletarProduto(produto, categoria, status) {
   const limite7 = hojeSP(new Date(Date.now() - 7 * 864e5));
   for (const o of anterior.ofertas) {
     if (idsAgora.has(o.id)) continue;
+    // Amostra de categoria não comprova que produtos fora dos 20 itens saíram do estoque.
+    if (parciais.has(o.fonte) && o.vistoEm >= limite7) { atuais.push(o); continue; }
     if (o.vistoEm === hoje) atuais.push({ ...o, ativo: falharam.has(o.fonte) }); // conta no dia
     else if (falharam.has(o.fonte) && o.vistoEm >= limite7) atuais.push({ ...o, ativo: true }); // fonte falhou: mantém
   }

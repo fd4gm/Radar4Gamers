@@ -83,11 +83,22 @@ Dados coletados por robô (GitHub Actions 08h10/18h10 BRT, ou PC da loja) e salv
 
 ## Feito
 
+- **Diagnóstico nacional/lojas (18/12/2026)**: OLX nacional usa URL da categoria GPU e timeout de 90s.
+  Um teste funcionou; repetição bloqueou. Não considerar estável. Categoria genérica Peças de Hardware
+  aceita somente quando o título identifica o modelo GPU correto; Ti continua separado.
+  Terabyte usa categoria GPU (20 itens), compartilhada entre modelos da rodada; cobertura parcial,
+  sem inferir remoção de estoque por ausência na amostra. Busca textual do Actor não funciona.
+  Leitor HTML próprio preparado para Pichau/Terabyte, opt-in APIFY_LOJAS_HTML=1, mas remoto pendente
+  de aprovação do Actor apify/cheerio-scraper. Não habilitado no env nem em monitor contínuo.
 - **Telegram privado (18/12/2026)**: substitui o canal por assinantes individuais de `@Radar4Gamers_bot`.
   `/start` ou primeira mensagem inscreve; `/pausar 2h` (padrão 24h), `/parar`, `/voltar`, `/status`, `/ajuda`.
   Cancelamento só reativa por comando; pausa expira automaticamente. Grupos não entram; bloqueio cancela.
   Cadastro/cursor locais ignorados, deduplicação por pessoa e releitura da assinatura antes de cada envio.
   Listener de comandos separado do monitor pago; sem assinantes ativos não coleta. Sem início automático no Windows.
+- [x] Salvas 11 ofertas nacionais RTX 5060 em 9 UFs (menor R$ 2.600) e 12 Terabyte em 6 modelos.
+  Preservadas as datas reais dos lotes e ofertas anteriores. 38 testes passam.
+  Leitor HTML verificado com cards reais: Pichau PIX R$ 3.599,99 e Terabyte PIX R$ 3.862,99;
+  não confunde parcela, preço riscado, indisponibilidade nem frete regional com nacional.
 - [x] Bot privado implementado e menu/descrição configurados na API real; listener local iniciado em 18/12/2026.
   33 testes passam, incluindo pausas, cancelamento, isolamento de destinatário, persistência e bloqueios.
 - [x] Apify integrado: OLX/SP retornou 20 registros (19 normalizáveis), 9 ofertas exatas RTX 5060 após revisão,
@@ -111,9 +122,11 @@ Dados coletados por robô (GitHub Actions 08h10/18h10 BRT, ou PC da loja) e salv
 - [ ] **Telegram**: pessoas devem enviar `/start` no privado de `@Radar4Gamers_bot`.
   Faltam limites RTX 5060 nova/usada + percentual; `alertas.local.json` continua desativado.
   Validar alerta real depois de definir regras. Monitor pago contínuo não ativado; listener precisa do PC ligado.
-- [ ] **Apify nacional/lojas**: OLX Brasil falhou (erro operacional HTTP 0); SP funciona.
-  Pichau retornou preços truncados e foi rejeitada; Terabyte sem resultados. Não promover como fontes validadas.
-  Rever Actors antes de ampliar gasto/ativar monitor. Nenhuma alteração em preços Shopify.
+- [ ] **Apify nacional/lojas**: estabilizar OLX nacional (sucesso seguido de bloqueio).
+  Terabyte validada somente por amostra de categoria GPU; busca por modelo ainda não funciona.
+  Pichau: aprovar Actor oficial no painel e validar leitor HTML remoto; permissões completas exigidas
+  pela Apify, não concedidas automaticamente. Alternativas limitadas testadas sem sucesso.
+  Não executar monitor contínuo destas fontes antes de validar. Nenhuma alteração na Shopify.
 - [ ] **GeckoAPI**: usuário avaliar as 10 ofertas salvas antes de contratar plano ou ampliar coletas.
   Chave somente local no `.env`; `GeckoApi.txt` ignorado. Cron continua sem `--gecko`.
   Renovar manualmente: `node coletor/coletar.mjs --fonte olx --produto rtx-4060 --limite 1 --gecko`.

@@ -1,7 +1,30 @@
 {
  "produto": "rtx-5090",
- "atualizadoEm": "2026-12-17T18:12:33.131Z",
+ "atualizadoEm": "2026-12-18T20:09:33.683Z",
  "ofertas": [
+  {
+   "id": "terabyte-42587",
+   "fonte": "terabyte",
+   "titulo": "Placa de Vídeo Zotac Gaming NVIDIA GeForce RTX 5090 Solid OC, 32GB, GDDR7, DLSS, Ray Tracing, ZT-B50900J-10A",
+   "preco": 46899.99,
+   "precoAntigo": 73389.3,
+   "condicao": "novo",
+   "estado": "Novo",
+   "url": "https://www.terabyteshop.com.br/produto/42587/placa-de-video-zotac-nvidia-geforce-rtx-5090-solid-3x-oc-32gb-gddr7-dlss-ray-tracing-zt-b50900j-10p",
+   "imagem": "https://img.terabyteshop.com.br/produto/g/placa-de-video-zotac-nvidia-geforce-rtx-5090-solid-3x-oc-32gb-gddr7-dlss-ray-tracing-zt-b50900j-10p_274509.jpg",
+   "uf": null,
+   "cidade": null,
+   "categoriaFonte": null,
+   "loja": "Terabyte",
+   "entrega": true,
+   "freteGratis": true,
+   "publicadoEm": null,
+   "primeiroVisto": "2026-12-18",
+   "vistoEm": "2026-12-18",
+   "verificadoEm": "2026-12-18T20:01:52.712Z",
+   "precoVisto": null,
+   "ativo": true
+  },
   {
    "id": "patoloco-placa-de-video-gigabyte-nvidia-geforce-rtx-5090-windforce-oc-32gb-gddr7-dlss-ray",
    "fonte": "patoloco",

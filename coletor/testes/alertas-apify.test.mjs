@@ -72,8 +72,28 @@ test('Actor usa teto remoto e não repete run em falha', async () => {
 
 test('OLX nacional não restringe estado; filtros eliminam modelos citados em troca', () => {
   assert.equal(entradaApify('olx', 'rtx 5060').state, '');
+  assert.match(entradaApify('olx', 'rtx 5060').urls[0], /informatica\/pecas-de-hardware\/placas-de-video\?q=rtx%205060$/);
+  assert.equal(entradaApify('olx', 'rtx 5060').timeoutSecs, 90);
   assert.equal(entradaApify('olx', 'rtx 5060', 'SP').state, 'sp');
   assert.equal(ofertaCasa({ titulo: 'MSI RTX 4070 12GB ACEITO RTX 5060 E VOLTA', preco: 4800 }, { id: 'rtx-5060', incluir: ['5060'] }, {}), false);
+});
+
+test('OLX aceita categoria genérica de hardware somente com modelo GPU identificado', () => {
+  const categoria = { categoriasFonte: { olx: ['Placas de Vídeo'] } };
+  const produto = { id: 'rtx-5060', incluir: ['5060'], excluir: ['ti'] };
+  const o = { fonte: 'olx', categoriaFonte: 'Peças de Hardware', titulo: 'RTX 5060 8GB', preco: 3200 };
+  assert.equal(ofertaCasa(o, produto, categoria), true);
+  assert.equal(ofertaCasa({ ...o, titulo: 'RTX 5060 Ti 8GB' }, produto, categoria), false);
+  assert.equal(ofertaCasa({ ...o, titulo: 'RTX 4070 aceito RTX 5060' }, produto, categoria), false);
+  assert.equal(ofertaCasa({ ...o, titulo: 'Suporte 5060' }, produto, categoria), false);
+});
+
+test('Terabyte usa categoria validada, nunca busca textual vazia', () => {
+  const entrada = entradaApify('terabyte', 'rtx 5060');
+  assert.equal(entrada.input_url, 'https://www.terabyteshop.com.br/hardware/placas-de-video');
+  assert.equal(entrada.max_results, 20);
+  assert.equal(entrada.query, undefined);
+  assert.throws(() => entradaApify('terabyte', 'ssd 1tb', 'BR', 'armazenamento'), /somente categoria/);
 });
 
 test('preço inválido Pichau e disponibilidade desconhecida nunca entram como oferta', () => {

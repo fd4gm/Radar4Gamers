@@ -47,7 +47,11 @@ export function criarExecutorApify({ env = process.env, requisitar = (...a) => f
           ...(body ? { body: JSON.stringify(body) } : {}),
         });
       } catch { throw new Error('Apify: falha de rede; não reiniciar sem conferir Runs no console'); }
-      if (!resp.ok) throw new Error(`Apify HTTP ${resp.status}`);
+      if (!resp.ok) {
+        let erro; try { erro = await resp.json(); } catch {}
+        if (erro?.error?.type === 'full-permission-actor-not-approved') throw new Error('Apify: Actor exige aprovação de permissões no console; nenhuma execução iniciada');
+        throw new Error(`Apify HTTP ${resp.status}`);
+      }
       try { return await resp.json(); } catch { throw new Error('Apify: resposta inválida'); }
     };
     let run = (await api(`actors/${encodeURIComponent(actor)}/runs?timeout=120&waitForFinish=30&restartOnError=false&maxItems=20&maxTotalChargeUsd=${teto}`, input)).data;

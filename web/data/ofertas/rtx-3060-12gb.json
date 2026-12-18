@@ -1,7 +1,30 @@
 {
  "produto": "rtx-3060-12gb",
- "atualizadoEm": "2026-12-17T18:11:44.620Z",
+ "atualizadoEm": "2026-12-18T20:09:33.661Z",
  "ofertas": [
+  {
+   "id": "terabyte-21631",
+   "fonte": "terabyte",
+   "titulo": "Placa de Vídeo INNO3D GeForce RTX 3060 TWIN X2, 12GB, GDDR6, DLSS, Ray Tracing, N30602-12D6-119032AH",
+   "preco": 3099.99,
+   "precoAntigo": 4961.14,
+   "condicao": "novo",
+   "estado": "Novo",
+   "url": "https://www.terabyteshop.com.br/produto/21631/placa-de-video-inno3d-geforce-rtx-3060-twin-x2-12gb-gddr6-dlss-ray-tracing-n30602-12d6-119032ah",
+   "imagem": "https://img.terabyteshop.com.br/produto/g/placa-de-video-inno3d-geforce-rtx-3060-twin-x2-12gb-gddr6-dlss-ray-tracing-n30602-12d6-119032ah_144054.png",
+   "uf": null,
+   "cidade": null,
+   "categoriaFonte": null,
+   "loja": "Terabyte",
+   "entrega": true,
+   "freteGratis": true,
+   "publicadoEm": null,
+   "primeiroVisto": "2026-12-18",
+   "vistoEm": "2026-12-18",
+   "verificadoEm": "2026-12-18T20:01:52.712Z",
+   "precoVisto": null,
+   "ativo": true
+  },
   {
    "id": "kabum-996572",
    "fonte": "kabum",

@@ -1,7 +1,30 @@
 {
  "produto": "rtx-5060-ti-8gb",
- "atualizadoEm": "2026-12-17T18:20:37.345Z",
+ "atualizadoEm": "2026-12-18T20:09:33.667Z",
  "ofertas": [
+  {
+   "id": "terabyte-40809",
+   "fonte": "terabyte",
+   "titulo": "Placa de Vídeo Gigabyte NVIDIA GeForce RTX 5060 Ti Eagle OC ICE, 8GB, GDDR7, DLSS, Ray Tracing, GV-N506TEAGLEOC ICE-8GD",
+   "preco": 4399.99,
+   "precoAntigo": 6298.51,
+   "condicao": "novo",
+   "estado": "Novo",
+   "url": "https://www.terabyteshop.com.br/produto/40809/placa-de-video-gigabyte-nvidia-geforce-rtx-5060-ti-eagle-oc-ice-8gb-gddr7-dlss-ray-tracing-gv-n506teagleoc-ice-8gd",
+   "imagem": "https://img.terabyteshop.com.br/produto/g/placa-de-video-gigabyte-nvidia-geforce-rtx-5060-ti-eagle-oc-ice-8gb-gddr7-dlss-ray-tracing-gv-n506teagleoc-ice-8gd_264233.jpg",
+   "uf": null,
+   "cidade": null,
+   "categoriaFonte": null,
+   "loja": "Terabyte",
+   "entrega": true,
+   "freteGratis": true,
+   "publicadoEm": null,
+   "primeiroVisto": "2026-12-18",
+   "vistoEm": "2026-12-18",
+   "verificadoEm": "2026-12-18T20:01:52.712Z",
+   "precoVisto": null,
+   "ativo": true
+  },
   {
    "id": "kabum-1097709",
    "fonte": "kabum",
